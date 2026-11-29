@@ -26,6 +26,23 @@
   &.open {
     transform: translateX(0);
   }
+  .sum {
+    background-color:var(--bg-secondary) !important;
+    border-color: var(--bg-tertiary) !important;
+    color:var(--text-main) !important;
+    :global(.ant-input-number-input) {
+      color: var(--text-main) !important;
+      
+      &::placeholder {
+        color: var(--text-secondary) !important; 
+        opacity: 1 !important; 
+      }
+    }
+
+    &:hover, &:focus-within {
+      border-color: var(--color-primary-hover) !important;
+    }
+  }
 }
 
 .header {

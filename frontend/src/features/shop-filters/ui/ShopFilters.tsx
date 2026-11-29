@@ -96,6 +96,7 @@ export function ShopFilters({ isOpen, onClose, onApply, onReset }: Props) {
                   placeholder="Сумма"
                   value={priceAmount}
                   onChange={(val) => setPriceAmount(val || undefined)}
+                  className={s.sum}
                   style={{ width: "50%" }}
                   min={0}
                 />
