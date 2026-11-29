@@ -18,7 +18,7 @@ export function Footer() {
           <Col xs={24} sm={12} md={8}>
             <Title level={5} className={s.columnTitle}>Основное</Title>
             <div className={s.links}>
-              <Link to={allRoutes.publicRoutes.REGISTER_PAGE.path} className={s.link}>Регистрация</Link>
+              <Link to={allRoutes.authRoutes.REGISTER_PAGE.path} className={s.link}>Регистрация</Link>
               <Link to={allRoutes.publicRoutes.MAIN_PAGE.path} className={s.link}>Главная</Link>
               <Link to={allRoutes.publicRoutes.ABOUT_PAGE.path} className={s.link}>О сервере</Link>
               <Link to={allRoutes.publicRoutes.SHOP_PAGE.path} className={s.link}>Магазин</Link>

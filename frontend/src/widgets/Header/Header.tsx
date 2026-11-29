@@ -86,7 +86,7 @@ export function Header() {
           </>
         ) : (
           <>
-            <Link to={allRoutes.publicRoutes.LOGIN_PAGE.path}>
+            <Link to={allRoutes.authRoutes.LOGIN_PAGE.path}>
               <Button
                 className={s.navButton}
                 type="text"
@@ -95,7 +95,7 @@ export function Header() {
                 Войти
               </Button>
             </Link>
-            <Link to={allRoutes.publicRoutes.REGISTER_PAGE.path}>
+            <Link to={allRoutes.authRoutes.REGISTER_PAGE.path}>
               <Button className={s.navButton} type="primary">
                 Регистрация
               </Button>
