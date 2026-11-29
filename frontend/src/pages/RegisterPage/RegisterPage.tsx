@@ -1,9 +1,12 @@
-import { Navigate, useNavigate } from "react-router-dom";
+import { Navigate, useNavigate, Link } from "react-router-dom";
 import { useAuth } from "@/entities/user";
 import { RegisterForm } from "@/features/store/auth/ui";
-import { Card, Button } from "antd";
+import { Card, Button, Typography } from "antd";
 import { ArrowLeftOutlined } from "@ant-design/icons";
+import { allRoutes } from "@/app/router/routes";
 import s from "./RegisterPage.module.scss";
+
+const { Text } = Typography;
 
 export const RegisterPage = () => {
   const { isAuthenticated } = useAuth();
@@ -30,6 +33,16 @@ export const RegisterPage = () => {
     <div className={s.pageWrapper}>
       <Card className={s.formCard} title={cardTitle}>
         <RegisterForm />
+        
+        <div className={s.authLinkWrapper}>
+          <Text className={s.authText}>Уже есть аккаунт? </Text>
+          <Link
+            to={allRoutes.authRoutes.LOGIN_PAGE.path}
+            className={s.authLink}
+          >
+            Войти
+          </Link>
+        </div>
       </Card>
     </div>
   );
