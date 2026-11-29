@@ -109,19 +109,26 @@ export function ProfileTabs({ user, shopRoute }: Props) {
       key: "transactions",
       label: (
         <span data-cy={DATA_CY.profile.TAB_TRANSACTIONS}>
-          <HistoryOutlined /> История транзакций
+          <HistoryOutlined /> История платежей
         </span>
       ),
-      children: (
-        <Table
-          dataSource={transactions}
-          columns={txColumns}
-          rowKey="id"
-          loading={isLoadingTx}
-          pagination={{ pageSize: 5 }}
-          size="small"
-        />
-      ),
+      children:
+        !isLoadingTx && (!transactions || transactions.length === 0) ? (
+          <Empty description="У вас пока нет истории платежей">
+            <Link to={shopRoute}>
+              <Button type="primary">Перейти в магазин</Button>
+            </Link>
+          </Empty>
+        ) : (
+          <Table
+            dataSource={transactions}
+            columns={txColumns}
+            rowKey="id"
+            loading={isLoadingTx}
+            pagination={{ pageSize: 5 }}
+            size="small"
+          />
+        ),
     },
   ];
 

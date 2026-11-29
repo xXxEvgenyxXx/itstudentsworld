@@ -85,6 +85,9 @@ function App() {
               colorPrimary: "var(--color-primary)",
               colorSplit: "var(--bg-secondary)",
             },
+            Empty: {
+              colorTextDescription: "var(--text-secondary)",
+            }
           },
         }}
       >
