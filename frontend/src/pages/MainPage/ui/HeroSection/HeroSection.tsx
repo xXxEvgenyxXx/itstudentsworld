@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Button, Typography } from "antd";
 import s from "./HeroSection.module.scss";
+import { allRoutes } from "@/app/router/routes";
 
 const { Title, Text } = Typography;
 
@@ -27,6 +28,7 @@ export function HeroSection() {
       {/* Блок с кнопкой (по центру внизу) */}
       <div className={s.buttonWrapper}>
         <Button
+          href={allRoutes.publicRoutes.ABOUT_PAGE.path}
           type="primary"
           size="large"
           className={s.startButton}
@@ -35,9 +37,6 @@ export function HeroSection() {
           НАЧАТЬ ИГРУ
         </Button>
       </div>
-
-      {/* Невидимый якорь для скролла */}
-      <div ref={nextSectionRef} className={s.scrollAnchor} />
     </section>
   );
 }
