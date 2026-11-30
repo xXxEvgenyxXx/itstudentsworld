@@ -24,11 +24,10 @@ export function CookieConsent() {
   return (
     <Modal
       open={isOpen}
-      closable={false} // Запрещаем закрывать крестиком без выбора
-      maskClosable={false} // Запрещаем закрывать кликом по фону
-      footer={null} // Убираем стандартный футер, сделаем свой
+      closable={false}
+      maskClosable={false}
+      footer={null}
       centered
-      width={600}
       className={s.cookieModal}
     >
       <div className={s.content}>

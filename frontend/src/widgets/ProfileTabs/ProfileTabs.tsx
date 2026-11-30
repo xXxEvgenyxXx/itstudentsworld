@@ -1,15 +1,19 @@
-import { Card, Tabs, List, Empty, Table, Tag, Button } from "antd";
+import { useState } from "react";
+import { Card, Tabs, List, Empty, Table, Tag, Button, Dropdown } from "antd";
 import type { ColumnsType } from "antd/es/table";
+import type { MenuProps } from "antd";
 import {
   SkinOutlined,
   HeartOutlined,
   HistoryOutlined,
+  DownOutlined,
 } from "@ant-design/icons";
 import { Link } from "react-router-dom";
 import { useTransactions } from "@/entities/user/lib/useUserProfile";
 import type { User, Transaction } from "@/entities/user";
 import type { CosmeticItem } from "@/entities/cosmetic";
 import { DATA_CY } from "@/shared/config";
+import { useMediaQuery } from "@/shared/lib/useMediaQuery";
 import s from "./ProfileTabs.module.scss";
 
 interface Props {
@@ -18,6 +22,8 @@ interface Props {
 }
 
 export function ProfileTabs({ user, shopRoute }: Props) {
+  const isMobile = useMediaQuery("(max-width: 1024px)");
+  const [activeKey, setActiveKey] = useState("cosmetics");
   const { data: transactions, isLoading: isLoadingTx } = useTransactions(
     user.id,
   );
@@ -62,6 +68,7 @@ export function ProfileTabs({ user, shopRoute }: Props) {
     },
   ];
 
+  // Единый источник данных для обоих режимов
   const tabItems = [
     {
       key: "cosmetics",
@@ -109,25 +116,66 @@ export function ProfileTabs({ user, shopRoute }: Props) {
       key: "transactions",
       label: (
         <span data-cy={DATA_CY.profile.TAB_TRANSACTIONS}>
-          <HistoryOutlined /> История транзакций
+          <HistoryOutlined /> История платежей
         </span>
       ),
-      children: (
-        <Table
-          dataSource={transactions}
-          columns={txColumns}
-          rowKey="id"
-          loading={isLoadingTx}
-          pagination={{ pageSize: 5 }}
-          size="small"
-        />
-      ),
+      children:
+        !isLoadingTx && (!transactions || transactions.length === 0) ? (
+          <Empty description="У вас пока нет истории платежей">
+            <Link to={shopRoute}>
+              <Button type="primary">Перейти в магазин</Button>
+            </Link>
+          </Empty>
+        ) : (
+          <Table
+            dataSource={transactions}
+            columns={txColumns}
+            rowKey="id"
+            loading={isLoadingTx}
+            pagination={{ pageSize: 5 }}
+            size="small"
+          />
+        ),
     },
   ];
 
+  // Конвертируем tabItems в формат Dropdown.Menu
+  const dropdownItems: MenuProps["items"] = tabItems.map((tab) => ({
+    key: tab.key,
+    label: tab.label,
+  }));
+
+  const handleMenuClick: MenuProps["onClick"] = ({ key }) => {
+    setActiveKey(key as string);
+  };
+
+  const activeTabContent = tabItems.find((t) => t.key === activeKey)?.children;
+
   return (
     <Card bordered={false} className={s.tabsCard}>
-      <Tabs defaultActiveKey="cosmetics" items={tabItems} size="large" />
+      {isMobile ? (
+        <>
+          <div className={s.dropdownWrapper}>
+            <Dropdown
+              menu={{
+                items: dropdownItems,
+                onClick: handleMenuClick,
+                selectedKeys: [activeKey],
+              }}
+              trigger={["click"]}
+              overlayClassName={s.profileDropdown}
+            >
+              <Button className={s.dropdownBtn}>
+                {tabItems.find((t) => t.key === activeKey)?.label}
+                <DownOutlined />
+              </Button>
+            </Dropdown>
+          </div>
+          <div className={s.tabContent}>{activeTabContent}</div>
+        </>
+      ) : (
+        <Tabs defaultActiveKey="cosmetics" items={tabItems} size="large" />
+      )}
     </Card>
   );
 }

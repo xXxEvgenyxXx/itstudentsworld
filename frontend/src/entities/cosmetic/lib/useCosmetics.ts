@@ -1,10 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { cosmeticApi } from "../api/cosmeticApi";
+import type { CosmeticsQueryParams } from "../model/types";
 
-export function useCosmetics(type?: string) {
+export function useCosmetics(params?: CosmeticsQueryParams) {
   return useQuery({
-    queryKey: ["cosmetics", type],
-    queryFn: () => cosmeticApi.fetchAll(type),
-    staleTime: 5 * 60 * 1000, // Кэшируем на 5 минут
+    queryKey: ["cosmetics", params],
+    queryFn: () => cosmeticApi.fetchAll(params),
+    placeholderData: (prev) => prev, // Чтобы не было мигания при смене фильтров
   });
 }

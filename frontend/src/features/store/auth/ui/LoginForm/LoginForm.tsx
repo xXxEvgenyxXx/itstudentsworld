@@ -4,8 +4,7 @@ import { useLogin } from "@/entities/user";
 import { loginSchema, type LoginFormData } from "../../model";
 import { parseApiError } from "@/shared/api";
 import { useState } from "react";
-import { DATA_CY } from "@/shared/config";
-import { loginFields } from "@/shared/config";
+import { DATA_CY, loginFields } from "@/shared/config";
 import s from "./LoginForm.module.scss";
 
 export function LoginForm() {

@@ -4,6 +4,12 @@ export interface CosmeticType {
   alias: "cape" | "hat" | "wings";
 }
 
+export interface CosmeticsQueryParams {
+  type?: string | string[];
+  min_price?: number;
+  max_price?: number;
+}
+
 export interface CosmeticItem {
   id: number;
   name: string;
