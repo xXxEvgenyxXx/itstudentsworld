@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode, useRef, useEffect } from "react";
 import { Table, Input, Button, Space, Typography } from "antd";
 import { SearchOutlined, CloseCircleOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
@@ -19,17 +19,16 @@ interface AdminPageLayoutProps<T> {
   data: T[] | undefined;
   loading: boolean;
   rowKey: string | ((record: T) => React.Key);
-  pagination: {
-    current: number;
-    total: number | undefined;
-    pageSize: number;
-    onChange: (page: number) => void;
-  };
+  
+  // Новые пропсы для lazy loading
+  hasMore: boolean;
+  onLoadMore: () => void;
+  
   hasActiveFilters?: boolean;
   onResetFilters?: () => void;
 }
 
-export function AdminPageLayout<T extends object>({
+export function AdminPageLayout<T>({
   title,
   searchValue,
   onSearchChange,
@@ -42,10 +41,34 @@ export function AdminPageLayout<T extends object>({
   data,
   loading,
   rowKey,
-  pagination,
+  hasMore,
+  onLoadMore,
   hasActiveFilters = false,
   onResetFilters,
 }: AdminPageLayoutProps<T>) {
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  // Отслеживаем появление "маячка" в зоне видимости
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    
+    // Если нет маячка, нет больше данных или идет загрузка - не наблюдаем
+    if (!sentinel || !hasMore || loading) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          onLoadMore();
+        }
+      },
+      { rootMargin: "200px" } // Начинаем загрузку заранее, за 200px до конца
+    );
+
+    observer.observe(sentinel);
+
+    return () => observer.disconnect();
+  }, [hasMore, loading, onLoadMore]);
+
   return (
     <div className={styles.wrapper}>
       <div className={styles.header}>
@@ -93,15 +116,18 @@ export function AdminPageLayout<T extends object>({
           dataSource={data}
           loading={loading}
           rowKey={rowKey}
-          scroll={{ x: 1000 }}
-          pagination={{
-            current: pagination.current,
-            total: pagination.total,
-            pageSize: pagination.pageSize,
-            onChange: pagination.onChange,
-            showSizeChanger: false,
-          }}
+          scroll={{ x: 1000 } }
+          tableLayout="fixed"
+          pagination={false}
         />
+        
+        {/* Невидимый маячок для триггера загрузки */}
+        {hasMore && <div ref={sentinelRef} className={styles.sentinel} />}
+        
+        {/* Индикатор загрузки следующих порций данных */}
+        {loading && data && data.length > 0 && (
+          <div className={styles.loadingMore}>Загрузка...</div>
+        )}
       </div>
     </div>
   );

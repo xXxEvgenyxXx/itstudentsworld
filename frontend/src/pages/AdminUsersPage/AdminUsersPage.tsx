@@ -14,6 +14,8 @@ import type { User } from "@/entities/user";
 import { AdminPageLayout } from "@/widgets/AdminPageLayout";
 import { getAdminUsersColumns } from "./AdminUsersPageColumns";
 
+const PAGE_SIZE = 15;
+
 export function AdminUsersPage() {
   const {
     searchInput,
@@ -53,9 +55,18 @@ export function AdminUsersPage() {
     onBalanceClick: setSelectedUser,
   });
 
+  // Вычисляем, есть ли еще данные для загрузки
+  const hasMore = data?.total ? page * PAGE_SIZE < data.total : false;
+
+  const handleLoadMore = () => {
+    if (!isLoading && hasMore) {
+      setPage((prev) => prev + 1);
+    }
+  };
+
   return (
     <>
-      <AdminPageLayout
+      <AdminPageLayout<User>
         title="Управление пользователями"
         searchValue={searchInput}
         searchDataCy={DATA_CY.admin.users.SEARCH}
@@ -68,14 +79,13 @@ export function AdminUsersPage() {
           <Select
             placeholder="Фильтр по роли"
             allowClear={{
-              // Убираем лишний style, чтобы он не перебивал цвет
               clearIcon: <CloseCircleOutlined style={{ fontSize: 16 }} />,
             }}
             style={{ width: 200 }}
             value={filters.role || undefined}
             onChange={(val) => setFilter("role", val || "")}
             classNames={{
-              suffix: "custom-select-suffix", // Класс для стрелочки
+              suffix: "custom-select-suffix",
               clear: "custom-select-clear",
             }}
             styles={{
@@ -96,12 +106,8 @@ export function AdminUsersPage() {
         data={data?.data}
         loading={isLoading}
         rowKey="id"
-        pagination={{
-          current: page,
-          total: data?.total,
-          pageSize: 15,
-          onChange: setPage,
-        }}
+        hasMore={hasMore}
+        onLoadMore={handleLoadMore}
       />
       <AdjustBalanceModal
         user={selectedUser}

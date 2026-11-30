@@ -54,9 +54,19 @@ export function AdminCosmeticsPage() {
     onRestore: restoreItem,
   });
 
+  const hasMore = cosmeticsData?.data 
+    ? cosmeticsData.data.length < (cosmeticsData.total || 0)
+    : false;
+
+  const handleLoadMore = () => {
+    if (!isLoading && hasMore) {
+      setPage(page + 1);
+    }
+  };
+
   return (
     <>
-      <AdminPageLayout
+      <AdminPageLayout<CosmeticItem>
         title="Управление косметикой"
         searchDataCy={DATA_CY.admin.cosmetics.SEARCH}
         actionButton={
@@ -130,12 +140,8 @@ export function AdminCosmeticsPage() {
         data={cosmeticsData?.data}
         loading={isLoading}
         rowKey="id"
-        pagination={{
-          current: page,
-          total: cosmeticsData?.total,
-          pageSize: 15,
-          onChange: setPage,
-        }}
+        hasMore={hasMore}
+        onLoadMore={handleLoadMore}
       />
       <CosmeticModal
         isOpen={isModalOpen}
