@@ -1,13 +1,19 @@
 .pageWrapper {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  
+  min-height: 100vh; 
+  
+  padding-top: 100px; 
+  padding-bottom: 40px;
+  padding-left: 20px;
+  padding-right: 20px;
+  
   align-items: center;
-  height: 100%;
-  min-height: calc(100vh - 100px);
-  padding: 20px;
 
   .formCard {
+    margin: auto; 
+    
     border: 2.5px solid var(--bg-secondary);
     background-color: rgba(var(--bg-main-rgb), 0.75);
     backdrop-filter: blur(10px);
@@ -15,6 +21,7 @@
     max-width: 100%;
   }
 }
+
 
 .titleWrapper {
   display: flex;
