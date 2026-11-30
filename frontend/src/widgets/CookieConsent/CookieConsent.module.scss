@@ -1,5 +1,10 @@
 .cookieModal {
   :global {
+    .ant-modal {
+      width: 90% !important;
+      max-width: 600px !important;
+    }
+
     .ant-modal-content {
       background-color: var(--bg-secondary) !important;
       border: 2.5px solid var(--bg-tertiary);
@@ -83,5 +88,78 @@
   &:hover {
     border-color: var(--color-primary-hover) !important;
     color: var(--color-primary-hover) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .cookieModal {
+    :global {
+      .ant-modal-content {
+        padding: 24px;
+        border-radius: 12px;
+      }
+    }
+  }
+
+  .title {
+    font-size: 20px !important;
+  }
+
+  .text {
+    font-size: 14px;
+  }
+
+  .infoBlock {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .cookieModal {
+    :global {
+      .ant-modal {
+        width: 95% !important;
+      }
+
+      .ant-modal-content {
+        padding: 16px;
+        border-radius: 10px;
+        border-width: 2px;
+      }
+    }
+  }
+
+  .content {
+    gap: 12px;
+  }
+
+  .title {
+    font-size: 18px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .text {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .infoBlock {
+    padding: 10px;
+    gap: 8px;
+    border-radius: 6px;
+
+    .infoText {
+      font-size: 12px;
+    }
+  }
+
+  .buttons {
+    margin-top: 12px;
+  }
+
+  .btnPrimary,
+  .btnSecondary {
+    height: 42px;
+    font-size: 13px;
   }
 }
