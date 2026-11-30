@@ -54,7 +54,7 @@ export function AdminCosmeticsPage() {
     onRestore: restoreItem,
   });
 
-  const hasMore = cosmeticsData?.data 
+  const hasMore = cosmeticsData?.data
     ? cosmeticsData.data.length < (cosmeticsData.total || 0)
     : false;
 

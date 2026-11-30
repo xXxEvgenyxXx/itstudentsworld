@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { Row, Col, Typography, Spin, Empty, Button } from "antd";
 import { FilterOutlined } from "@ant-design/icons";
-import { useCosmetics, type CosmeticItem, type CosmeticsQueryParams } from "@/entities/cosmetic";
+import {
+  useCosmetics,
+  type CosmeticItem,
+  type CosmeticsQueryParams,
+} from "@/entities/cosmetic";
 import { useAuth } from "@/entities/user";
 import { CosmeticCard } from "@/widgets/CosmeticCard";
 import { PurchaseModal } from "@/features/purchase-cosmetic/ui/PurchaseModal";
@@ -16,7 +20,7 @@ export function ShopPage() {
   const { mutate: toggleWishlist } = useWishlist();
   const [selectedItem, setSelectedItem] = useState<CosmeticItem | null>(null);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
-  
+
   const [filters, setFilters] = useState<FilterValues>({
     categories: [],
     priceOperator: undefined,
@@ -24,12 +28,12 @@ export function ShopPage() {
   });
 
   const queryParams: CosmeticsQueryParams = {};
-  
+
   if (filters.categories.length > 0) {
     // Бэкенд обычно ждет строку через запятую, если это multiple select
-    queryParams.type = filters.categories.join(","); 
+    queryParams.type = filters.categories.join(",");
   }
-  
+
   if (filters.priceOperator && filters.priceAmount) {
     if (filters.priceOperator === "more") {
       queryParams.min_price = filters.priceAmount;
@@ -48,7 +52,11 @@ export function ShopPage() {
   };
 
   const handleResetFilters = () => {
-    setFilters({ categories: [], priceOperator: undefined, priceAmount: undefined });
+    setFilters({
+      categories: [],
+      priceOperator: undefined,
+      priceAmount: undefined,
+    });
   };
 
   if (isLoading) {
@@ -69,8 +77,8 @@ export function ShopPage() {
         <Title level={2} className={s.pageTitle}>
           Магазин косметики
         </Title>
-        <Button 
-          icon={<FilterOutlined />} 
+        <Button
+          icon={<FilterOutlined />}
           onClick={() => setIsFilterOpen(true)}
           className={s.filterToggleBtn}
         >

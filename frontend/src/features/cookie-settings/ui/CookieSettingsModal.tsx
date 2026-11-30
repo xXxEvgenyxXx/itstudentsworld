@@ -23,8 +23,9 @@ export function CookieSettingsModal({ isOpen, onClose }: Props) {
     >
       <div className={s.content}>
         <Text className={s.description}>
-          Файлы cookie помогают нам идентифицировать пользователей, сохранять выбранные вами настройки, 
-          собирать статистику посещаемости, а также обеспечивать безопасность ресурса от подозрительной активности.
+          Файлы cookie помогают нам идентифицировать пользователей, сохранять
+          выбранные вами настройки, собирать статистику посещаемости, а также
+          обеспечивать безопасность ресурса от подозрительной активности.
         </Text>
 
         <div className={s.cookieGroup}>
@@ -32,12 +33,13 @@ export function CookieSettingsModal({ isOpen, onClose }: Props) {
             <div className={s.fakeCheckbox}>
               <CheckOutlined className={s.fakeCheckboxIcon} />
             </div>
-            
+
             <div>
               <Text className={s.groupTitle}>Основные</Text>
               <Text className={s.groupDescription}>
-                Эти файлы cookie необходимы для корректной работы сайта, без них сайт не сможет 
-                функционировать должным образом. Отключить их можно только путем изменения настроек браузера.
+                Эти файлы cookie необходимы для корректной работы сайта, без них
+                сайт не сможет функционировать должным образом. Отключить их
+                можно только путем изменения настроек браузера.
               </Text>
             </div>
           </Space>

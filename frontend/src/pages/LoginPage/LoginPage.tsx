@@ -34,7 +34,7 @@ export const LoginPage = () => {
     <div className={s.pageWrapper}>
       <Card className={s.formCard} title={cardTitle}>
         <LoginForm />
-        
+
         {/* Ссылка на регистрацию */}
         <div className={s.authLinkWrapper}>
           <Text className={s.authText}>Нет аккаунта? </Text>

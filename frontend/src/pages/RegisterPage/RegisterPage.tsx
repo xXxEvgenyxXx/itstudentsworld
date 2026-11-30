@@ -33,7 +33,7 @@ export const RegisterPage = () => {
     <div className={s.pageWrapper}>
       <Card className={s.formCard} title={cardTitle}>
         <RegisterForm />
-        
+
         <div className={s.authLinkWrapper}>
           <Text className={s.authText}>Уже есть аккаунт? </Text>
           <Link

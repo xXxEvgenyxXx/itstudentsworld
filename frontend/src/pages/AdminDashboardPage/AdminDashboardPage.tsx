@@ -30,9 +30,7 @@ export function AdminDashboardPage() {
           <Card>
             <Statistic
               title={
-                <span className={styles.statTitle}>
-                  Всего пользователей
-                </span>
+                <span className={styles.statTitle}>Всего пользователей</span>
               }
               value={data.stats.users.total}
               data-cy={DATA_CY.admin.dashboard.STAT_TOTAL_USERS}
@@ -47,9 +45,7 @@ export function AdminDashboardPage() {
         <Col xs={24} md={12} lg={8}>
           <Card>
             <Statistic
-              title={
-                <span className={styles.statTitle}>Общая выручка</span>
-              }
+              title={<span className={styles.statTitle}>Общая выручка</span>}
               value={data.stats.transactions.revenue}
               precision={2}
               suffix="₽"
@@ -81,14 +77,14 @@ export function AdminDashboardPage() {
       </Row>
 
       <Card title="Последние транзакции" className={styles.transactionsCard}>
-          <Table
-            dataSource={data.recent_transactions}
-            rowKey="id"
-            pagination={false}
-            size="small"
-            columns={columns}
-            scroll={{ x: 1000 }} 
-          />
+        <Table
+          dataSource={data.recent_transactions}
+          rowKey="id"
+          pagination={false}
+          size="small"
+          columns={columns}
+          scroll={{ x: 1000 }}
+        />
       </Card>
     </div>
   );

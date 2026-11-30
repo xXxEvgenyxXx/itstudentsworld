@@ -1,1 +1,1 @@
-export {CookieSettingsModal} from './ui/CookieSettingsModal'
+export { CookieSettingsModal } from "./ui/CookieSettingsModal";

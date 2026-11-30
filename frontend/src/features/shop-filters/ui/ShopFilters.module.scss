@@ -27,19 +27,20 @@
     transform: translateX(0);
   }
   .sum {
-    background-color:var(--bg-secondary) !important;
+    background-color: var(--bg-secondary) !important;
     border-color: var(--bg-tertiary) !important;
-    color:var(--text-main) !important;
+    color: var(--text-main) !important;
     :global(.ant-input-number-input) {
       color: var(--text-main) !important;
-      
+
       &::placeholder {
-        color: var(--text-secondary) !important; 
-        opacity: 1 !important; 
+        color: var(--text-secondary) !important;
+        opacity: 1 !important;
       }
     }
 
-    &:hover, &:focus-within {
+    &:hover,
+    &:focus-within {
       border-color: var(--color-primary-hover) !important;
     }
   }
@@ -87,7 +88,7 @@
 
   .checkbox {
     color: var(--text-main) !important;
-    
+
     :global(.ant-checkbox-inner) {
       background-color: var(--bg-tertiary);
       border-color: var(--bg-tertiary);

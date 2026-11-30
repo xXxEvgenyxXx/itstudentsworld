@@ -77,7 +77,7 @@ function App() {
             },
             Empty: {
               colorTextDescription: "var(--text-secondary)",
-            }
+            },
           },
         }}
       >

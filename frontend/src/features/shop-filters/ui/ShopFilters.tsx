@@ -1,5 +1,14 @@
 import { useState } from "react";
-import { Collapse, Checkbox, Select, InputNumber, Button, Space, Typography, Spin } from "antd";
+import {
+  Collapse,
+  Checkbox,
+  Select,
+  InputNumber,
+  Button,
+  Space,
+  Typography,
+  Spin,
+} from "antd";
 import { CloseOutlined } from "@ant-design/icons";
 import { useCosmeticTypes } from "@/entities/cosmetic";
 import type { CosmeticType } from "@/entities/cosmetic";
@@ -24,8 +33,12 @@ interface Props {
 export function ShopFilters({ isOpen, onClose, onApply, onReset }: Props) {
   const { data: types, isLoading: isTypesLoading } = useCosmeticTypes();
 
-  const [selectedCategories, setSelectedCategories] = useState<CosmeticType["alias"][]>([]);
-  const [priceOperator, setPriceOperator] = useState<"more" | "less" | undefined>(undefined);
+  const [selectedCategories, setSelectedCategories] = useState<
+    CosmeticType["alias"][]
+  >([]);
+  const [priceOperator, setPriceOperator] = useState<
+    "more" | "less" | undefined
+  >(undefined);
   const [priceAmount, setPriceAmount] = useState<number | undefined>(undefined);
 
   const handleReset = () => {
@@ -45,7 +58,9 @@ export function ShopFilters({ isOpen, onClose, onApply, onReset }: Props) {
   };
 
   // Checkbox.Group возвращает базовые типы, поэтому приводим их к нашему union
-  const handleCategoryChange = (checkedValues: (string | number | boolean)[]) => {
+  const handleCategoryChange = (
+    checkedValues: (string | number | boolean)[],
+  ) => {
     setSelectedCategories(checkedValues as CosmeticType["alias"][]);
   };
 
@@ -56,7 +71,12 @@ export function ShopFilters({ isOpen, onClose, onApply, onReset }: Props) {
       <div className={`${s.filterPanel} ${isOpen ? s.open : ""}`}>
         <div className={s.header}>
           <Text className={s.title}>Фильтры</Text>
-          <Button type="text" icon={<CloseOutlined />} onClick={onClose} className={s.closeBtn} />
+          <Button
+            type="text"
+            icon={<CloseOutlined />}
+            onClick={onClose}
+            className={s.closeBtn}
+          />
         </div>
 
         <div className={s.content}>
@@ -66,12 +86,20 @@ export function ShopFilters({ isOpen, onClose, onApply, onReset }: Props) {
                 <Spin size="small" />
               ) : (
                 <Checkbox.Group
-                  style={{ display: "flex", flexDirection: "column", gap: "8px" }}
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "8px",
+                  }}
                   onChange={handleCategoryChange}
                   value={selectedCategories}
                 >
                   {types?.map((type) => (
-                    <Checkbox key={type.alias} value={type.alias} className={s.checkbox}>
+                    <Checkbox
+                      key={type.alias}
+                      value={type.alias}
+                      className={s.checkbox}
+                    >
                       {type.name}
                     </Checkbox>
                   ))}
@@ -106,10 +134,20 @@ export function ShopFilters({ isOpen, onClose, onApply, onReset }: Props) {
         </div>
 
         <div className={s.footer}>
-          <Button type="default" onClick={handleReset} className={s.btnReset} block>
+          <Button
+            type="default"
+            onClick={handleReset}
+            className={s.btnReset}
+            block
+          >
             Сбросить фильтры
           </Button>
-          <Button type="primary" onClick={handleApply} className={s.btnApply} block>
+          <Button
+            type="primary"
+            onClick={handleApply}
+            className={s.btnApply}
+            block
+          >
             Применить
           </Button>
         </div>

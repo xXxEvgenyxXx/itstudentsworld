@@ -2,7 +2,7 @@ export type {
   CosmeticItem,
   CosmeticType,
   PaginatedResponse,
-  CosmeticsQueryParams
+  CosmeticsQueryParams,
 } from "./model/types";
 export { cosmeticApi } from "./api/cosmeticApi";
 export {

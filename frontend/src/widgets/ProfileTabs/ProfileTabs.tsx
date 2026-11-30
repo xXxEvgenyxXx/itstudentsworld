@@ -24,7 +24,9 @@ interface Props {
 export function ProfileTabs({ user, shopRoute }: Props) {
   const isMobile = useMediaQuery("(max-width: 1024px)");
   const [activeKey, setActiveKey] = useState("cosmetics");
-  const { data: transactions, isLoading: isLoadingTx } = useTransactions(user.id);
+  const { data: transactions, isLoading: isLoadingTx } = useTransactions(
+    user.id,
+  );
 
   const renderCosmetic = (item: CosmeticItem, isWishlist = false) => (
     <List.Item
@@ -172,11 +174,7 @@ export function ProfileTabs({ user, shopRoute }: Props) {
           <div className={s.tabContent}>{activeTabContent}</div>
         </>
       ) : (
-        <Tabs
-          defaultActiveKey="cosmetics"
-          items={tabItems}
-          size="large"
-        />
+        <Tabs defaultActiveKey="cosmetics" items={tabItems} size="large" />
       )}
     </Card>
   );

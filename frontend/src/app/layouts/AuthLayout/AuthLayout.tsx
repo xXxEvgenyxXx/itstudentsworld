@@ -4,7 +4,7 @@ import s from "./AuthLayout.module.scss";
 export function AuthLayout() {
   return (
     <main className={s.main}>
-        <Outlet />
+      <Outlet />
     </main>
   );
 }

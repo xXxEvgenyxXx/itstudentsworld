@@ -14,7 +14,7 @@ export function Header() {
   const isAdmin = user?.role.alias === "admin" || user?.role.alias === "owner";
   const { mutate: logout } = useLogout();
   const location = useLocation();
-  
+
   const isMobile = useMediaQuery("(max-width: 1024px)");
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
@@ -30,17 +30,36 @@ export function Header() {
   // Функция рендера ссылок (используется в десктопе и в мобильном меню)
   const renderNavLinks = () => (
     <>
-      <NavLink end to={allRoutes.publicRoutes.MAIN_PAGE.path} className={getNavClass} onClick={closeDrawer}>
+      <NavLink
+        end
+        to={allRoutes.publicRoutes.MAIN_PAGE.path}
+        className={getNavClass}
+        onClick={closeDrawer}
+      >
         Главная
       </NavLink>
-      <NavLink end to={allRoutes.publicRoutes.ABOUT_PAGE.path} className={getNavClass} onClick={closeDrawer}>
+      <NavLink
+        end
+        to={allRoutes.publicRoutes.ABOUT_PAGE.path}
+        className={getNavClass}
+        onClick={closeDrawer}
+      >
         О сервере
       </NavLink>
-      <NavLink end to={allRoutes.publicRoutes.SHOP_PAGE.path} className={getNavClass} onClick={closeDrawer}>
+      <NavLink
+        end
+        to={allRoutes.publicRoutes.SHOP_PAGE.path}
+        className={getNavClass}
+        onClick={closeDrawer}
+      >
         Магазин
       </NavLink>
       {isAdmin && (
-        <NavLink to={allRoutes.adminRoutes.ADMIN_DASHBOARD_PAGE.path} className={getAdminNavClass} onClick={closeDrawer}>
+        <NavLink
+          to={allRoutes.adminRoutes.ADMIN_DASHBOARD_PAGE.path}
+          className={getAdminNavClass}
+          onClick={closeDrawer}
+        >
           Администрирование
         </NavLink>
       )}
@@ -79,7 +98,10 @@ export function Header() {
               Войти
             </Button>
           </Link>
-          <Link to={allRoutes.authRoutes.REGISTER_PAGE.path} onClick={closeDrawer}>
+          <Link
+            to={allRoutes.authRoutes.REGISTER_PAGE.path}
+            onClick={closeDrawer}
+          >
             <Button className={s.navButton} type="primary">
               Регистрация
             </Button>
@@ -91,8 +113,15 @@ export function Header() {
 
   return (
     <header className={s.header}>
-      <Link to={allRoutes.publicRoutes.MAIN_PAGE.path} className={s.logoWrapper}>
-        <img className={s.logo} src="/images/header-logo.svg" alt="Мир студента IT" />
+      <Link
+        to={allRoutes.publicRoutes.MAIN_PAGE.path}
+        className={s.logoWrapper}
+      >
+        <img
+          className={s.logo}
+          src="/images/header-logo.svg"
+          alt="Мир студента IT"
+        />
       </Link>
 
       {/* Десктоп версия */}
@@ -108,12 +137,12 @@ export function Header() {
       {/* Мобильная версия */}
       {isMobile && (
         <>
-          <Button 
-            className={s.burgerBtn} 
-            icon={<MenuOutlined />} 
-            onClick={() => setIsDrawerOpen(true)} 
+          <Button
+            className={s.burgerBtn}
+            icon={<MenuOutlined />}
+            onClick={() => setIsDrawerOpen(true)}
           />
-          
+
           <Drawer
             placement="right"
             open={isDrawerOpen}
@@ -123,16 +152,17 @@ export function Header() {
             className={s.mobileDrawer}
           >
             <div className={s.drawerHeader}>
-              <Button type="text" icon={<CloseOutlined />} onClick={closeDrawer} className={s.closeBtn} />
+              <Button
+                type="text"
+                icon={<CloseOutlined />}
+                onClick={closeDrawer}
+                className={s.closeBtn}
+              />
             </div>
-            
-            <nav className={s.drawerNav}>
-              {renderNavLinks()}
-            </nav>
-            
-            <div className={s.drawerAuth}>
-              {renderAuthButtons()}
-            </div>
+
+            <nav className={s.drawerNav}>{renderNavLinks()}</nav>
+
+            <div className={s.drawerAuth}>{renderAuthButtons()}</div>
           </Drawer>
         </>
       )}

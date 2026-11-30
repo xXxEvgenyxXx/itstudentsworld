@@ -46,7 +46,7 @@
   border: 1px solid var(--bg-tertiary) !important;
   border-radius: 12px !important;
   height: 100%;
-  
+
   :global(.ant-card-body) {
     padding: 32px;
   }
@@ -58,7 +58,7 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 20px !important;
-  
+
   :global(.anticon) {
     color: var(--color-secondary);
   }
@@ -81,7 +81,12 @@
 }
 
 .rulesCard {
-  background-color: rgba(211, 47, 47, 0.05) !important; /* Легкий красный оттенок фона */
+  background-color: rgba(
+    211,
+    47,
+    47,
+    0.05
+  ) !important; /* Легкий красный оттенок фона */
   border: 2px solid var(--color-primary) !important;
   border-radius: 12px !important;
 
@@ -115,7 +120,7 @@
   li {
     position: relative;
     padding-left: 24px;
-    
+
     /* Кастомный маркер списка */
     &::before {
       content: "•";

@@ -16,26 +16,53 @@ export function Footer() {
         <Row justify="center" gutter={[48, 32]}>
           {/* Блок 1: Основное */}
           <Col xs={24} sm={12} md={8}>
-            <Title level={5} className={s.columnTitle}>Основное</Title>
+            <Title level={5} className={s.columnTitle}>
+              Основное
+            </Title>
             <div className={s.links}>
-              <Link to={allRoutes.authRoutes.REGISTER_PAGE.path} className={s.link}>Регистрация</Link>
-              <Link to={allRoutes.publicRoutes.MAIN_PAGE.path} className={s.link}>Главная</Link>
-              <Link to={allRoutes.publicRoutes.ABOUT_PAGE.path} className={s.link}>О сервере</Link>
-              <Link to={allRoutes.publicRoutes.SHOP_PAGE.path} className={s.link}>Магазин</Link>
+              <Link
+                to={allRoutes.authRoutes.REGISTER_PAGE.path}
+                className={s.link}
+              >
+                Регистрация
+              </Link>
+              <Link
+                to={allRoutes.publicRoutes.MAIN_PAGE.path}
+                className={s.link}
+              >
+                Главная
+              </Link>
+              <Link
+                to={allRoutes.publicRoutes.ABOUT_PAGE.path}
+                className={s.link}
+              >
+                О сервере
+              </Link>
+              <Link
+                to={allRoutes.publicRoutes.SHOP_PAGE.path}
+                className={s.link}
+              >
+                Магазин
+              </Link>
             </div>
           </Col>
 
           {/* Блок 2: Прочее */}
           <Col xs={24} sm={12} md={8}>
-            <Title level={5} className={s.columnTitle}>Прочее</Title>
+            <Title level={5} className={s.columnTitle}>
+              Прочее
+            </Title>
             <div className={s.links}>
-              <Link to={allRoutes.publicRoutes.PRIVACY_PAGE.path} className={s.link}>
+              <Link
+                to={allRoutes.publicRoutes.PRIVACY_PAGE.path}
+                className={s.link}
+              >
                 Политика конфиденциальности
               </Link>
-              
-              <Button 
-                type="link" 
-                onClick={() => setIsCookieModalOpen(true)} 
+
+              <Button
+                type="link"
+                onClick={() => setIsCookieModalOpen(true)}
                 className={s.linkButton}
               >
                 Настройки Cookie
@@ -51,9 +78,9 @@ export function Footer() {
         </div>
       </div>
 
-      <CookieSettingsModal 
-        isOpen={isCookieModalOpen} 
-        onClose={() => setIsCookieModalOpen(false)} 
+      <CookieSettingsModal
+        isOpen={isCookieModalOpen}
+        onClose={() => setIsCookieModalOpen(false)}
       />
     </footer>
   );

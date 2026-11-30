@@ -5,6 +5,6 @@ export function useCosmeticTypes() {
   return useQuery({
     queryKey: ["cosmetic-types"],
     queryFn: () => cosmeticApi.fetchTypes(),
-    staleTime: 1000 * 60 * 60, 
+    staleTime: 1000 * 60 * 60,
   });
 }

@@ -4,7 +4,7 @@
   max-width: 100%;
   height: 100vh;
   min-height: 600px;
-  overflow: hidden; 
+  overflow: hidden;
 
   background-image: url("/images/hero-image.png");
   background-size: cover;
@@ -24,8 +24,8 @@
   gap: 8px;
   max-width: 450px;
   animation: fadeIn 1s ease-out;
-  @media(max-width:1024px){
-    display:none;
+  @media (max-width: 1024px) {
+    display: none;
   }
 }
 
@@ -52,31 +52,31 @@
 
 .buttonWrapper {
   position: absolute;
-  bottom: 8vh; 
+  bottom: 8vh;
   left: 50%;
-  transform: translateX(-50%); 
+  transform: translateX(-50%);
   z-index: 2;
 }
 
 .startButton {
-  height: 56px; 
+  height: 56px;
   padding: 0 40px;
   font-size: 18px;
   font-weight: 600;
-  border-radius: 12px; 
+  border-radius: 12px;
   letter-spacing: 1px;
-  
+
   background-color: rgba(var(--bg-main-rgb), 0.75) !important;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 2.5px solid var(--bg-secondary) !important;
   color: var(--text-main) !important;
-  
+
   transition: all 0.3s ease;
 
   &:hover {
     background-color: var(--bg-secondary) !important;
-    border-color: var(--color-primary-hover) !important; 
+    border-color: var(--color-primary-hover) !important;
     transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
   }

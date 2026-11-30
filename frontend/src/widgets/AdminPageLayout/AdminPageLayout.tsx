@@ -19,11 +19,11 @@ interface AdminPageLayoutProps<T> {
   data: T[] | undefined;
   loading: boolean;
   rowKey: string | ((record: T) => React.Key);
-  
+
   // Новые пропсы для lazy loading
   hasMore: boolean;
   onLoadMore: () => void;
-  
+
   hasActiveFilters?: boolean;
   onResetFilters?: () => void;
 }
@@ -51,7 +51,7 @@ export function AdminPageLayout<T>({
   // Отслеживаем появление "маячка" в зоне видимости
   useEffect(() => {
     const sentinel = sentinelRef.current;
-    
+
     // Если нет маячка, нет больше данных или идет загрузка - не наблюдаем
     if (!sentinel || !hasMore || loading) return;
 
@@ -61,7 +61,7 @@ export function AdminPageLayout<T>({
           onLoadMore();
         }
       },
-      { rootMargin: "200px" } // Начинаем загрузку заранее, за 200px до конца
+      { rootMargin: "200px" }, // Начинаем загрузку заранее, за 200px до конца
     );
 
     observer.observe(sentinel);
@@ -116,14 +116,14 @@ export function AdminPageLayout<T>({
           dataSource={data}
           loading={loading}
           rowKey={rowKey}
-          scroll={{ x: 1000 } }
+          scroll={{ x: 1000 }}
           tableLayout="fixed"
           pagination={false}
         />
-        
+
         {/* Невидимый маячок для триггера загрузки */}
         {hasMore && <div ref={sentinelRef} className={styles.sentinel} />}
-        
+
         {/* Индикатор загрузки следующих порций данных */}
         {loading && data && data.length > 0 && (
           <div className={styles.loadingMore}>Загрузка...</div>
