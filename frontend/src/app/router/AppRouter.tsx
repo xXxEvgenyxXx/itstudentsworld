@@ -2,7 +2,12 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { allRoutes } from "./routes";
 import { ApiAuthListener } from "../providers/ApiAuthListener";
 import { ProtectedRoute } from "./guards/ProtectedRoute";
-import { PublicLayout, UserLayout, AdminLayout } from "@/app/layouts";
+import {
+  PublicLayout,
+  UserLayout,
+  AdminLayout,
+  AuthLayout,
+} from "@/app/layouts";
 import { CookieConsent } from "@/widgets/CookieConsent";
 
 export function AppRouter() {
@@ -14,6 +19,17 @@ export function AppRouter() {
         {/* Доступные всем маршруты */}
         <Route element={<PublicLayout />}>
           {Object.values(allRoutes.publicRoutes).map((route) => (
+            <Route
+              key={route.path}
+              path={route.path}
+              element={<route.element />}
+            />
+          ))}
+        </Route>
+
+        {/* Для регистрации/авторизации (там отдельный лейаут под них) */}
+        <Route element={<AuthLayout />}>
+          {Object.values(allRoutes.authRoutes).map((route) => (
             <Route
               key={route.path}
               path={route.path}

@@ -75,15 +75,8 @@ function App() {
               colorIcon: "var(--text-main)",
               colorIconHover: "var(--color-primary-hover)",
             },
-            Menu: {
-              itemBg: "var(--bg-main)",
-              itemColor: "var(--text-main)",
-              itemHoverColor: "var(--color-primary-hover)",
-              itemSelectedColor: "var(--color-primary-hover)",
-              horizontalItemSelectedColor: "var(--color-primary-hover)",
-              horizontalItemHoverColor: "var(--color-primary-hover)",
-              colorPrimary: "var(--color-primary)",
-              colorSplit: "var(--bg-secondary)",
+            Empty: {
+              colorTextDescription: "var(--text-secondary)",
             },
           },
         }}

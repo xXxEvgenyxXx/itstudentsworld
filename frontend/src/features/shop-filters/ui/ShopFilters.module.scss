@@ -1,0 +1,128 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 998;
+  backdrop-filter: blur(2px);
+}
+
+.filterPanel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 320px;
+  background-color: var(--bg-secondary);
+  border-right: 2px solid var(--bg-tertiary);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-in-out;
+
+  &.open {
+    transform: translateX(0);
+  }
+  .sum {
+    background-color: var(--bg-secondary) !important;
+    border-color: var(--bg-tertiary) !important;
+    color: var(--text-main) !important;
+    :global(.ant-input-number-input) {
+      color: var(--text-main) !important;
+
+      &::placeholder {
+        color: var(--text-secondary) !important;
+        opacity: 1 !important;
+      }
+    }
+
+    &:hover,
+    &:focus-within {
+      border-color: var(--color-primary-hover) !important;
+    }
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid var(--bg-tertiary);
+
+  .title {
+    color: var(--text-main) !important;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .closeBtn {
+    color: var(--text-main) !important;
+    &:hover {
+      color: var(--color-primary) !important;
+    }
+  }
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 20px;
+
+  /* Переопределяем стили AntD Collapse для темной темы */
+  :global {
+    .ant-collapse-header {
+      color: var(--text-main) !important;
+      padding: 12px 0 !important;
+    }
+    .ant-collapse-content-box {
+      padding: 0 0 16px 0 !important;
+    }
+    .ant-collapse-expand-icon {
+      color: var(--text-main) !important;
+    }
+  }
+
+  .checkbox {
+    color: var(--text-main) !important;
+
+    :global(.ant-checkbox-inner) {
+      background-color: var(--bg-tertiary);
+      border-color: var(--bg-tertiary);
+    }
+    :global(.ant-checkbox-checked .ant-checkbox-inner) {
+      background-color: var(--color-primary) !important;
+      border-color: var(--color-primary) !important;
+    }
+  }
+}
+
+.footer {
+  padding: 20px;
+  border-top: 1px solid var(--bg-tertiary);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .btnReset {
+    background-color: transparent !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--bg-tertiary) !important;
+    &:hover {
+      border-color: var(--color-primary) !important;
+      color: var(--color-primary) !important;
+    }
+  }
+
+  .btnApply {
+    background-color: var(--color-primary) !important;
+    color: var(--text-main) !important;
+    border: none !important;
+    &:hover {
+      background-color: var(--color-primary-hover) !important;
+    }
+  }
+}
