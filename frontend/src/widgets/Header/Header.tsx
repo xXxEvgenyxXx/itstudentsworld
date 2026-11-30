@@ -41,7 +41,7 @@ export function Header() {
       </NavLink>
       {isAdmin && (
         <NavLink to={allRoutes.adminRoutes.ADMIN_DASHBOARD_PAGE.path} className={getAdminNavClass} onClick={closeDrawer}>
-          Управление
+          Администрирование
         </NavLink>
       )}
     </>
