@@ -24,6 +24,9 @@
   gap: 8px;
   max-width: 450px;
   animation: fadeIn 1s ease-out;
+  @media(max-width:1024px){
+    display:none;
+  }
 }
 
 .title {
