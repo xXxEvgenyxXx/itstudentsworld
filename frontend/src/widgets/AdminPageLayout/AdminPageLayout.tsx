@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { Table, Input, Button, Space, Typography } from "antd";
 import { SearchOutlined, CloseCircleOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
+import styles from "./AdminPageLayout.module.scss";
 
 const { Title } = Typography;
 
@@ -46,20 +47,14 @@ export function AdminPageLayout<T extends object>({
   onResetFilters,
 }: AdminPageLayoutProps<T>) {
   return (
-    <div style={{ padding: "20px", maxWidth: 1200, margin: "0 auto" }}>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          marginBottom: 20,
-        }}
-      >
+    <div className={styles.wrapper}>
+      <div className={styles.header}>
         <Title level={2}>{title}</Title>
         {actionButton && <div>{actionButton}</div>}
       </div>
 
-      <Space style={{ marginBottom: 16 }} wrap>
-        <Space.Compact style={{ width: 350 }}>
+      <Space className={styles.searchContainer} wrap>
+        <Space.Compact className={styles.searchCompact}>
           <Input
             data-cy={searchDataCy}
             placeholder={searchPlaceholder}
@@ -68,7 +63,7 @@ export function AdminPageLayout<T extends object>({
             onChange={(e) => onSearchChange(e.target.value)}
             onPressEnter={onSearchSubmit}
             allowClear={{
-              clearIcon: <CloseCircleOutlined style={{ fontSize: 16 }} />,
+              clearIcon: <CloseCircleOutlined className={styles.clearIcon} />,
             }}
           />
           <Button
@@ -92,19 +87,22 @@ export function AdminPageLayout<T extends object>({
         )}
       </Space>
 
-      <Table
-        columns={columns}
-        dataSource={data}
-        loading={loading}
-        rowKey={rowKey}
-        pagination={{
-          current: pagination.current,
-          total: pagination.total,
-          pageSize: pagination.pageSize,
-          onChange: pagination.onChange,
-          showSizeChanger: false,
-        }}
-      />
+      <div className={styles.tableWrapper}>
+        <Table
+          columns={columns}
+          dataSource={data}
+          loading={loading}
+          rowKey={rowKey}
+          scroll={{ x: 1000 }}
+          pagination={{
+            current: pagination.current,
+            total: pagination.total,
+            pageSize: pagination.pageSize,
+            onChange: pagination.onChange,
+            showSizeChanger: false,
+          }}
+        />
+      </div>
     </div>
   );
 }

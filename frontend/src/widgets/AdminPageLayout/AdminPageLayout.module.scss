@@ -1,0 +1,40 @@
+.wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+  min-width: 0;
+
+  @media (max-width: 480px) {
+    padding: 12px;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.searchContainer {
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.searchCompact {
+  width: 100%;
+  max-width: 350px;
+}
+
+.clearIcon {
+  font-size: 16px;
+}
+
+.tableWrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+}

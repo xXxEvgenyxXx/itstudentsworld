@@ -1,0 +1,63 @@
+.loading {
+  padding: 20px;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+  min-width: 0;
+
+  @media (max-width: 480px) {
+    padding: 12px;
+  }
+}
+
+.header {
+  margin-bottom: 16px;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.statTitle {
+  color: var(--text-main);
+}
+
+.statTitlePrimary {
+  color: var(--color-primary);
+}
+
+.statDetails {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-main);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.statCard {
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+
+  :global(.ant-statistic-content) {
+    word-break: break-all;
+  }
+}
+
+.transactionsCard {
+  margin-top: 24px;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+
+  // Скролл таблицы ниже 1024px обеспечивает сам antd Table (scroll={{ x: 1000 }}),
+  // здесь только страхуемся от выпирания содержимого карточки
+  @media (max-width: 1023.98px) {
+    max-width: 100%;
+  }
+}
