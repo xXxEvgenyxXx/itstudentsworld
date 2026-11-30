@@ -1,0 +1,24 @@
+.profilePage {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.title {
+  margin-bottom: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 14fr 10fr;
+  gap: 24px;
+
+  @media (max-width: 1023px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.colInfo,
+.colWallet {
+  min-width: 0;
+}

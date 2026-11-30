@@ -1,3 +1,32 @@
 .profileInfoCard {
   backdrop-filter: blur(10px);
+
+  :global {
+    .ant-card-head-wrapper {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+
+      @media (max-width: 1023px) {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 16px;
+      }
+    }
+
+    // Сбрасываем стандартный отступ AntD, который прижимает кнопку вправо
+    .ant-card-extra {
+      @media (max-width: 1023px) {
+        margin-left: 0 !important; 
+        margin-top: 8px; // Небольшой отступ сверху при переносе
+      }
+    }
+    
+    // Опционально: убираем лишний паддинг у заголовка, чтобы они были ближе
+    .ant-card-head-title {
+      @media (max-width: 1023px) {
+        padding-bottom: 0 !important;
+      }
+    }
+  }
 }

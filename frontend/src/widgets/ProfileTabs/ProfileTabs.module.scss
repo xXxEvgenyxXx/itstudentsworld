@@ -6,3 +6,59 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   margin-top: 24px;
 }
+
+.dropdownWrapper {
+  margin-bottom: 16px;
+}
+
+.dropdownBtn {
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--bg-tertiary) !important;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &:hover {
+    border-color: var(--color-primary) !important;
+    color: var(--color-primary) !important;
+  }
+}
+
+.profileDropdown {
+  :global {
+    .ant-dropdown-menu {
+      background-color: var(--bg-secondary) !important;
+      border: 1px solid var(--bg-tertiary) !important;
+      border-radius: 8px !important;
+      padding: 8px !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+      min-width: 220px !important;
+
+      .ant-dropdown-menu-item {
+        color: var(--text-main) !important;
+        border-radius: 6px !important;
+        padding: 10px 16px !important;
+        transition: all 0.3s ease !important;
+
+        &:hover {
+          background-color: var(--bg-tertiary) !important;
+          color: var(--color-hover) !important;
+        }
+      }
+
+      .ant-dropdown-menu-item-selected {
+        background-color: var(--bg-tertiary) !important;
+        color: var(--color-primary-hover) !important;
+        font-weight: normal !important;
+      }
+    }
+  }
+}
+
+.tabContent {
+  // Отступ, чтобы контент не лип к кнопке дропдауна
+  padding-top: 8px;
+}
