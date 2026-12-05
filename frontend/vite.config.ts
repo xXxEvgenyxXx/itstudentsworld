@@ -17,7 +17,7 @@ export default defineConfig({
       },
     },
     Sitemap({
-      hostname: "https://itsw.ru",
+      hostname: "https://itstudentsworld.ru",
       dynamicRoutes: ["/shop", "/about", "/login", "/register"],
       changefreq: {
         "/": "daily",
