@@ -23,3 +23,23 @@
     line-height: 1.6;
   }
 }
+
+.list {
+  color: var(--text-main);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: 24px;
+  margin-bottom: 16px;
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  code {
+    background-color: var(--bg-tertiary);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 14px;
+  }
+}
