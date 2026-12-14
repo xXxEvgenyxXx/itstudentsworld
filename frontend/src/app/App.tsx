@@ -12,6 +12,10 @@ function App() {
           scroll: { x: "max-content" },
         }}
         theme={{
+          cssVar: {
+            key: "itsw-theme",
+          },
+          hashed: false,
           token: {
             fontFamily: "'Monocraft', sans-serif", // Привязка основного шрифта к компонентам Ant Design
             colorText: "var(--text-main)",
