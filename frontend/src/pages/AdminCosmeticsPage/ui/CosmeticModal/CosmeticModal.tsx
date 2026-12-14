@@ -1,5 +1,15 @@
 import { useEffect, useState } from "react";
-import { Modal, Form, Input, InputNumber, Select, Upload, Button, message, Image } from "antd";
+import {
+  Modal,
+  Form,
+  Input,
+  InputNumber,
+  Select,
+  Upload,
+  Button,
+  message,
+  Image,
+} from "antd";
 import { UploadOutlined } from "@ant-design/icons";
 import type { UploadProps } from "antd";
 import type { CosmeticItem } from "@/entities/cosmetic";
@@ -11,7 +21,9 @@ import {
 import { DATA_CY } from "@/shared/config";
 import { api } from "@/shared/api";
 
-type CustomRequestOptions = Parameters<NonNullable<UploadProps["customRequest"]>>[0];
+type CustomRequestOptions = Parameters<
+  NonNullable<UploadProps["customRequest"]>
+>[0];
 
 interface Props {
   isOpen: boolean;
@@ -42,22 +54,26 @@ export function CosmeticModal({ isOpen, onClose, editingItem }: Props) {
   const handleUpload = async (options: CustomRequestOptions) => {
     const { file, onSuccess, onError } = options;
     const formData = new FormData();
-    
+
     formData.append("image", file as Blob);
 
     setUploading(true);
     try {
-      const { data } = await api.post<{ url: string }>("/admin/upload-image", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-      
+      const { data } = await api.post<{ url: string }>(
+        "/admin/upload-image",
+        formData,
+        {
+          headers: { "Content-Type": "multipart/form-data" },
+        },
+      );
+
       form.setFieldValue("image_url", data.url);
       message.success("Изображение загружено");
-      
-      onSuccess?.(data, new XMLHttpRequest()); 
+
+      onSuccess?.(data, new XMLHttpRequest());
     } catch (error: unknown) {
       message.error("Ошибка при загрузке изображения");
-      onError?.(error as Error); 
+      onError?.(error as Error);
     } finally {
       setUploading(false);
     }
@@ -135,14 +151,18 @@ export function CosmeticModal({ isOpen, onClose, editingItem }: Props) {
         </Form.Item>
 
         <Form.Item label="Изображение" required>
-          <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-            
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+          >
             {imageUrl && (
               <Image
                 src={imageUrl}
                 alt="Превью"
                 width={100}
-                style={{ borderRadius: "8px", border: "1px solid var(--bg-tertiary)" }}
+                style={{
+                  borderRadius: "8px",
+                  border: "1px solid var(--bg-tertiary)",
+                }}
               />
             )}
 

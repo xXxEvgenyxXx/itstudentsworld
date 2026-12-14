@@ -16,8 +16,9 @@ vi.mock("@/shared/api", () => ({
 
 const mockSetUser = vi.fn();
 vi.mock("@/entities/user", () => ({
-  useAuthStore: (selector: (state: { setUser: typeof mockSetUser }) => unknown) =>
-    selector({ setUser: mockSetUser }),
+  useAuthStore: (
+    selector: (state: { setUser: typeof mockSetUser }) => unknown,
+  ) => selector({ setUser: mockSetUser }),
 }));
 
 describe("useWishlist", () => {
@@ -26,10 +27,9 @@ describe("useWishlist", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     // мок для message
-    const mockMessageReturn = Object.assign(
-      () => {},
-      { then: vi.fn().mockResolvedValue(true) },
-    ) as unknown as ReturnType<typeof message.success>;
+    const mockMessageReturn = Object.assign(() => {}, {
+      then: vi.fn().mockResolvedValue(true),
+    }) as unknown as ReturnType<typeof message.success>;
 
     vi.spyOn(message, "success").mockReturnValue(mockMessageReturn);
     vi.spyOn(message, "info").mockReturnValue(mockMessageReturn);
@@ -46,9 +46,7 @@ describe("useWishlist", () => {
   const createWrapper = (client: QueryClient) => {
     return function Wrapper({ children }: { children: ReactNode }) {
       return (
-        <QueryClientProvider client={client}>
-          {children}
-        </QueryClientProvider>
+        <QueryClientProvider client={client}>{children}</QueryClientProvider>
       );
     };
   };

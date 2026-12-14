@@ -108,7 +108,7 @@ Cypress.Commands.add("loginAsUser", () => {
       password: "password123",
       password_confirmation: "password123",
       personal_data_consent: true,
-          privacy_policy_accepted: true,
+      privacy_policy_accepted: true,
     },
   }).then((response) => {
     setAuthData(response.body.user, response.body.token);
