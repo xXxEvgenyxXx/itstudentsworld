@@ -24,6 +24,12 @@ declare global {
   }
 }
 
+Cypress.Commands.add("acceptCookies", () => {
+  cy.window().then((win) => {
+    win.localStorage.setItem("cookie_consent", "all");
+  });
+});
+
 Cypress.Commands.add("loginAsOwner", () => {
   cy.env(["OWNER_PASSWORD"]).then((env) => {
     const password = (env.OWNER_PASSWORD as string) || "owner12345";
@@ -63,6 +69,8 @@ Cypress.Commands.add("loginAsAdmin", () => {
           login: login,
           password: "password123",
           password_confirmation: "password123",
+          personal_data_consent: true,
+          privacy_policy_accepted: true,
         },
       }).then((userResponse) => {
         const newUserId = userResponse.body.user.id;
@@ -99,6 +107,8 @@ Cypress.Commands.add("loginAsUser", () => {
       login: login,
       password: "password123",
       password_confirmation: "password123",
+      personal_data_consent: true,
+          privacy_policy_accepted: true,
     },
   }).then((response) => {
     setAuthData(response.body.user, response.body.token);

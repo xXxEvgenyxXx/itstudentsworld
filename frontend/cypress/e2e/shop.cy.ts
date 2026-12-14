@@ -3,6 +3,7 @@ import { generateEmail, generateLogin } from "cypress/support/utils";
 
 describe("Shop & Wishlist Flow", () => {
   beforeEach(() => {
+    cy.acceptCookies();
     const email = generateEmail("shop");
     const login = generateLogin("shop");
     const password = "password123";
@@ -14,6 +15,8 @@ describe("Shop & Wishlist Flow", () => {
       login: login,
       password: password,
       password_confirmation: password,
+      personal_data_consent: true,
+      privacy_policy_accepted: true,
     }).then((response) => {
       const token = response.body.token;
 
@@ -82,6 +85,7 @@ describe("Shop & Wishlist Flow", () => {
 
   it("Ошибка при попытке покупки без денег", () => {
     cy.clearLocalStorage();
+    cy.acceptCookies();
     const poorUserEmail = generateEmail("poor");
     const poorUserLogin = generateLogin("poor");
 
@@ -92,6 +96,8 @@ describe("Shop & Wishlist Flow", () => {
       login: poorUserLogin,
       password: "password123",
       password_confirmation: "password123",
+      personal_data_consent: true,
+      privacy_policy_accepted: true,
     }).then((response) => {
       window.localStorage.setItem("itsw_token", response.body.token);
       window.localStorage.setItem(
@@ -111,5 +117,25 @@ describe("Shop & Wishlist Flow", () => {
 
     cy.wait("@purchaseRequest").its("response.statusCode").should("eq", 422);
     cy.contains("Недостаточно средств").should("be.visible");
+  });
+  it("Добавление в избранное и проверка перезагрузки", () => {
+    cy.visit("/shop");
+    cy.intercept("POST", "**/api/wishlist/toggle").as("wishlistRequest");
+    cy.intercept("GET", "**/api/auth/me").as("getUser");
+
+    cy.get(SELECTORS.shop.anyWishlistBtn).first().as("heartButton");
+    cy.get("@heartButton").click();
+
+    cy.wait("@wishlistRequest").its("response.statusCode").should("eq", 200);
+    cy.wait("@getUser");
+
+    cy.reload();
+    cy.wait("@getUser");
+
+    cy.get(SELECTORS.shop.anyWishlistActiveBtn).should("exist");
+
+    cy.visit("/profile");
+    cy.get(SELECTORS.profile.tabWishlist).click();
+    cy.get(SELECTORS.wishlist.item).should("have.length.at.least", 1);
   });
 });
