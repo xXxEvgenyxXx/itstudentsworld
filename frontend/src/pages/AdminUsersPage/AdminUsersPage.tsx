@@ -14,8 +14,6 @@ import type { User } from "@/entities/user";
 import { AdminPageLayout } from "@/widgets/AdminPageLayout";
 import { getAdminUsersColumns } from "./AdminUsersPageColumns";
 
-const PAGE_SIZE = 15;
-
 export function AdminUsersPage() {
   const {
     searchInput,
@@ -54,15 +52,6 @@ export function AdminUsersPage() {
     changeRole,
     onBalanceClick: setSelectedUser,
   });
-
-  // Вычисляем, есть ли еще данные для загрузки
-  const hasMore = data?.total ? page * PAGE_SIZE < data.total : false;
-
-  const handleLoadMore = () => {
-    if (!isLoading && hasMore) {
-      setPage((prev) => prev + 1);
-    }
-  };
 
   return (
     <>
@@ -106,8 +95,12 @@ export function AdminUsersPage() {
         data={data?.data}
         loading={isLoading}
         rowKey="id"
-        hasMore={hasMore}
-        onLoadMore={handleLoadMore}
+        pagination={{
+          current: page,
+          total: data?.total,
+          pageSize: 15,
+          onChange: setPage,
+        }}
       />
       <AdjustBalanceModal
         user={selectedUser}

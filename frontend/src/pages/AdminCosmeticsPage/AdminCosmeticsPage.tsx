@@ -54,16 +54,6 @@ export function AdminCosmeticsPage() {
     onRestore: restoreItem,
   });
 
-  const hasMore = cosmeticsData?.data
-    ? cosmeticsData.data.length < (cosmeticsData.total || 0)
-    : false;
-
-  const handleLoadMore = () => {
-    if (!isLoading && hasMore) {
-      setPage(page + 1);
-    }
-  };
-
   return (
     <>
       <AdminPageLayout<CosmeticItem>
@@ -140,8 +130,12 @@ export function AdminCosmeticsPage() {
         data={cosmeticsData?.data}
         loading={isLoading}
         rowKey="id"
-        hasMore={hasMore}
-        onLoadMore={handleLoadMore}
+        pagination={{
+          current: page,
+          total: cosmeticsData?.total,
+          pageSize: 15,
+          onChange: setPage,
+        }}
       />
       <CosmeticModal
         isOpen={isModalOpen}
