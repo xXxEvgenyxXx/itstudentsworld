@@ -7,9 +7,17 @@ import { message } from "antd";
 import type { ReactNode } from "react";
 import type { AxiosResponse } from "axios";
 
-// Мокаем API
 vi.mock("@/shared/api", () => ({
-  api: { post: vi.fn() },
+  api: {
+    post: vi.fn(),
+    get: vi.fn(),
+  },
+}));
+
+const mockSetUser = vi.fn();
+vi.mock("@/entities/user", () => ({
+  useAuthStore: (selector: (state: { setUser: typeof mockSetUser }) => unknown) =>
+    selector({ setUser: mockSetUser }),
 }));
 
 describe("useWishlist", () => {
@@ -17,30 +25,35 @@ describe("useWishlist", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    // мок для message
+    const mockMessageReturn = Object.assign(
+      () => {},
+      { then: vi.fn().mockResolvedValue(true) },
+    ) as unknown as ReturnType<typeof message.success>;
 
-    const mockMessageReturn = Object.assign(() => {}, {
-      then: vi.fn().mockResolvedValue(true),
-    }) as unknown as ReturnType<typeof message.success>;
-
-    // Мокаем оба метода уведомлений, которые используются в хуке
     vi.spyOn(message, "success").mockReturnValue(mockMessageReturn);
     vi.spyOn(message, "info").mockReturnValue(mockMessageReturn);
 
     queryClient = new QueryClient({
       defaultOptions: { mutations: { retry: false } },
     });
+
+    vi.mocked(api.get).mockResolvedValue({
+      data: { id: 1, wishlist: [] },
+    } as unknown as AxiosResponse);
   });
 
   const createWrapper = (client: QueryClient) => {
     return function Wrapper({ children }: { children: ReactNode }) {
       return (
-        <QueryClientProvider client={client}>{children}</QueryClientProvider>
+        <QueryClientProvider client={client}>
+          {children}
+        </QueryClientProvider>
       );
     };
   };
 
   it("должен добавлять в избранное (status: added)", async () => {
-    // Мокаем успешный ответ от сервера со статусом "added"
     vi.mocked(api.post).mockResolvedValueOnce({
       data: { status: "added" },
     } as unknown as AxiosResponse);
@@ -55,17 +68,13 @@ describe("useWishlist", () => {
       expect(result.current.isSuccess).toBe(true);
     });
 
-    // Проверяем, что запрос улетел с правильным ID
     expect(api.post).toHaveBeenCalledWith("/wishlist/toggle", {
       cosmetic_item_id: 42,
     });
-
-    // Проверяем, что показалось уведомление о добавлении
     expect(message.success).toHaveBeenCalledWith("Добавлено в избранное");
   });
 
   it("должен удалять из избранного (status: removed)", async () => {
-    // Мокаем успешный ответ от сервера со статусом "removed"
     vi.mocked(api.post).mockResolvedValueOnce({
       data: { status: "removed" },
     } as unknown as AxiosResponse);
@@ -83,8 +92,6 @@ describe("useWishlist", () => {
     expect(api.post).toHaveBeenCalledWith("/wishlist/toggle", {
       cosmetic_item_id: 42,
     });
-
-    // Проверяем, что показалось уведомление об удалении (используется message.info)
     expect(message.info).toHaveBeenCalledWith("Удалено из избранного");
   });
 });
