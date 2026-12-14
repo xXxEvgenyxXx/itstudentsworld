@@ -1,5 +1,17 @@
-import { useEffect } from "react";
-import { Modal, Form, Input, InputNumber, Select } from "antd";
+import { useEffect, useState } from "react";
+import {
+  Modal,
+  Form,
+  Input,
+  InputNumber,
+  Select,
+  Upload,
+  Button,
+  message,
+  Image,
+} from "antd";
+import { UploadOutlined } from "@ant-design/icons";
+import type { UploadProps } from "antd";
 import type { CosmeticItem } from "@/entities/cosmetic";
 import {
   useCosmeticTypes,
@@ -7,6 +19,11 @@ import {
   useUpdateCosmetic,
 } from "@/entities/cosmetic/lib/useAdminCosmetics";
 import { DATA_CY } from "@/shared/config";
+import { api } from "@/shared/api";
+
+type CustomRequestOptions = Parameters<
+  NonNullable<UploadProps["customRequest"]>
+>[0];
 
 interface Props {
   isOpen: boolean;
@@ -17,13 +34,13 @@ interface Props {
 export function CosmeticModal({ isOpen, onClose, editingItem }: Props) {
   const [form] = Form.useForm();
   const { data: types } = useCosmeticTypes();
+  const [uploading, setUploading] = useState(false);
 
   const { mutate: createItem, isPending: isCreating } = useCreateCosmetic();
   const { mutate: updateItem, isPending: isUpdating } = useUpdateCosmetic();
 
   const isEditing = !!editingItem;
 
-  // Заполняем форму, если открыли на редактирование
   useEffect(() => {
     if (isOpen) {
       if (editingItem) {
@@ -33,6 +50,34 @@ export function CosmeticModal({ isOpen, onClose, editingItem }: Props) {
       }
     }
   }, [isOpen, editingItem, form]);
+
+  const handleUpload = async (options: CustomRequestOptions) => {
+    const { file, onSuccess, onError } = options;
+    const formData = new FormData();
+
+    formData.append("image", file as Blob);
+
+    setUploading(true);
+    try {
+      const { data } = await api.post<{ url: string }>(
+        "/admin/upload-image",
+        formData,
+        {
+          headers: { "Content-Type": "multipart/form-data" },
+        },
+      );
+
+      form.setFieldValue("image_url", data.url);
+      message.success("Изображение загружено");
+
+      onSuccess?.(data, new XMLHttpRequest());
+    } catch (error: unknown) {
+      message.error("Ошибка при загрузке изображения");
+      onError?.(error as Error);
+    } finally {
+      setUploading(false);
+    }
+  };
 
   const handleOk = () => {
     form.validateFields().then((values) => {
@@ -46,6 +91,8 @@ export function CosmeticModal({ isOpen, onClose, editingItem }: Props) {
       }
     });
   };
+
+  const imageUrl = Form.useWatch("image_url", form);
 
   return (
     <Modal
@@ -103,16 +150,40 @@ export function CosmeticModal({ isOpen, onClose, editingItem }: Props) {
           />
         </Form.Item>
 
-        <Form.Item
-          name="image_url"
-          label="Ссылка на картинку"
-          rules={[{ required: true, message: "Укажите путь к картинке" }]}
-        >
-          <Input
-            id="form-image"
-            data-cy={DATA_CY.admin.cosmetics.FORM_IMAGE}
-            placeholder="/images/cosmetics/example.png"
-          />
+        <Form.Item label="Изображение" required>
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+          >
+            {imageUrl && (
+              <Image
+                src={imageUrl}
+                alt="Превью"
+                width={100}
+                style={{
+                  borderRadius: "8px",
+                  border: "1px solid var(--bg-tertiary)",
+                }}
+              />
+            )}
+
+            <Upload
+              customRequest={handleUpload}
+              showUploadList={false}
+              accept="image/*"
+            >
+              <Button icon={<UploadOutlined />} loading={uploading}>
+                {imageUrl ? "Заменить картинку" : "Загрузить картинку"}
+              </Button>
+            </Upload>
+
+            <Form.Item
+              name="image_url"
+              rules={[{ required: true, message: "Загрузите изображение" }]}
+              style={{ display: "none" }}
+            >
+              <Input />
+            </Form.Item>
+          </div>
         </Form.Item>
       </Form>
     </Modal>

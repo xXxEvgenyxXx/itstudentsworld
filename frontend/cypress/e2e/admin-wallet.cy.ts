@@ -6,6 +6,7 @@ describe("Admin Wallet Management", () => {
   let targetUserId: number;
 
   beforeEach(() => {
+    cy.acceptCookies();
     cy.loginAsAdmin();
     targetUserLogin = generateLogin("wallet");
 
@@ -19,6 +20,8 @@ describe("Admin Wallet Management", () => {
         login: targetUserLogin,
         password: "password123",
         password_confirmation: "password123",
+        personal_data_consent: true,
+        privacy_policy_accepted: true,
       },
     }).then((response) => {
       targetUserId = response.body.user.id;
