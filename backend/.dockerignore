@@ -29,7 +29,6 @@ bootstrap/cache/*.php
 !storage/framework/views/.gitignore
 !storage/logs/.gitignore
 !bootstrap/cache/.gitignore
-public/storage
 
 # Docker-специфичное
 Dockerfile

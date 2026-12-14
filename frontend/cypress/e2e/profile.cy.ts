@@ -2,7 +2,6 @@ import { SELECTORS } from "../support/selectors";
 
 describe("User Profile Management", () => {
   beforeEach(() => {
-    cy.acceptCookies();
     cy.loginAsUser();
     cy.visit("/profile");
   });
