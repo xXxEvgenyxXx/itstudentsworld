@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\CosmeticItem;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 
 class CosmeticController extends Controller
@@ -102,5 +103,22 @@ class CosmeticController extends Controller
         $item->restore();
 
         return response()->json(['message' => 'Предмет восстановлен', 'item' => $item->load('type')]);
+    }
+    public function uploadImage(Request $request): JsonResponse
+    {
+        $request->validate([
+            'image' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+        ]);
+
+        $path = $request->file('image')->store('cosmetics', 'public');
+
+        $baseUrl = rtrim(config('app.url'), '/');
+        if (empty($baseUrl) || $baseUrl === 'http://localhost') {
+            $baseUrl = 'http://localhost:8000';
+        }
+
+        return response()->json([
+            'url' => $baseUrl . Storage::url($path)
+        ]);
     }
 }

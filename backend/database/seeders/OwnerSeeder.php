@@ -14,7 +14,7 @@ class OwnerSeeder extends Seeder
     {
         $ownerRole = Role::where('alias', 'owner')->firstOrFail();
 
-        $owner = User::where('email', 'owner@itsw.ru')->first();
+        $owner = User::where('email', 'itswowner@exampel.com')->first();
 
         if (!$owner) {
             $owner = new User();
