@@ -1,7 +1,10 @@
-import { ShopPage } from "@/pages/ShopPage";
 import { MainPage } from "@/pages/MainPage";
 import { AboutPage } from "@/pages/AboutPage";
 import { PrivacyPage } from "@/pages/PrivacyPage";
+
+import { lazy } from "react";
+
+const ShopPage = lazy(() => import("@/pages/ShopPage"));
 
 export const publicRoutes = {
   MAIN_PAGE: {

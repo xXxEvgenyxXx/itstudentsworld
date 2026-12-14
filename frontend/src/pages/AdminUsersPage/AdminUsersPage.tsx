@@ -4,17 +4,15 @@ import { CloseCircleOutlined } from "@ant-design/icons";
 import { DATA_CY } from "@/shared/config";
 import { useAdminFilters } from "@/shared/lib/useAdminFilters";
 import {
-  useAdminUsers,
   useToggleBan,
   useChangeRole,
 } from "@/entities/user/lib/useAdmin";
+import { useAdminUsersInfinite } from "@/entities/user/lib/useAdminUsersInfinite";
 import { AdjustBalanceModal } from "@/features/admin-adjust-balance/ui/AdjustBalanceModal";
 import { useAuth } from "@/entities/user";
 import type { User } from "@/entities/user";
 import { AdminPageLayout } from "@/widgets/AdminPageLayout";
 import { getAdminUsersColumns } from "./AdminUsersPageColumns";
-
-const PAGE_SIZE = 15;
 
 export function AdminUsersPage() {
   const {
@@ -22,8 +20,6 @@ export function AdminUsersPage() {
     setSearchInput,
     searchQuery,
     handleSearchSubmit,
-    page,
-    setPage,
     filters,
     setFilter,
     resetFilters,
@@ -31,12 +27,16 @@ export function AdminUsersPage() {
   } = useAdminFilters({ role: "" });
 
   const { user: currentUser } = useAuth();
-  const { data, isLoading } = useAdminUsers(page, searchQuery, filters.role);
   const { mutate: toggleBan } = useToggleBan();
   const { mutate: changeRole } = useChangeRole();
 
   const [selectedUser, setSelectedUser] = useState<User | null>(null);
   const isOwner = currentUser?.role.alias === "owner";
+
+  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
+    useAdminUsersInfinite(searchQuery, filters.role);
+
+  const users = data?.pages.flatMap((page) => page.data) ?? [];
 
   const canBanUser = (targetUser: User) => {
     if (targetUser.id === currentUser?.id) return false;
@@ -55,12 +55,9 @@ export function AdminUsersPage() {
     onBalanceClick: setSelectedUser,
   });
 
-  // Вычисляем, есть ли еще данные для загрузки
-  const hasMore = data?.total ? page * PAGE_SIZE < data.total : false;
-
   const handleLoadMore = () => {
-    if (!isLoading && hasMore) {
-      setPage((prev) => prev + 1);
+    if (hasNextPage && !isFetchingNextPage) {
+      fetchNextPage();
     }
   };
 
@@ -103,10 +100,10 @@ export function AdminUsersPage() {
           />
         }
         columns={columns}
-        data={data?.data}
-        loading={isLoading}
+        data={users}
+        loading={isLoading || isFetchingNextPage}
         rowKey="id"
-        hasMore={hasMore}
+        hasMore={Boolean(hasNextPage)}
         onLoadMore={handleLoadMore}
       />
       <AdjustBalanceModal

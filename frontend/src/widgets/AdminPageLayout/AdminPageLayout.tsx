@@ -19,16 +19,13 @@ interface AdminPageLayoutProps<T> {
   data: T[] | undefined;
   loading: boolean;
   rowKey: string | ((record: T) => React.Key);
-
-  // Новые пропсы для lazy loading
   hasMore: boolean;
   onLoadMore: () => void;
-
   hasActiveFilters?: boolean;
   onResetFilters?: () => void;
 }
 
-export function AdminPageLayout<T>({
+export function AdminPageLayout<T extends object>({
   title,
   searchValue,
   onSearchChange,
@@ -47,27 +44,32 @@ export function AdminPageLayout<T>({
   onResetFilters,
 }: AdminPageLayoutProps<T>) {
   const sentinelRef = useRef<HTMLDivElement>(null);
+  const onLoadMoreRef = useRef(onLoadMore);
 
-  // Отслеживаем появление "маячка" в зоне видимости
+  useEffect(() => {
+    onLoadMoreRef.current = onLoadMore;
+  }, [onLoadMore]);
+
   useEffect(() => {
     const sentinel = sentinelRef.current;
-
-    // Если нет маячка, нет больше данных или идет загрузка - не наблюдаем
     if (!sentinel || !hasMore || loading) return;
+
+    let triggered = false;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting) {
-          onLoadMore();
+        if (entries[0].isIntersecting && !triggered) {
+          triggered = true;
+          onLoadMoreRef.current();
         }
       },
-      { rootMargin: "200px" }, // Начинаем загрузку заранее, за 200px до конца
+      { rootMargin: "200px" },
     );
 
     observer.observe(sentinel);
 
     return () => observer.disconnect();
-  }, [hasMore, loading, onLoadMore]);
+  }, [hasMore, loading]);
 
   return (
     <div className={styles.wrapper}>
@@ -114,17 +116,15 @@ export function AdminPageLayout<T>({
         <Table
           columns={columns}
           dataSource={data}
-          loading={loading}
+          loading={loading && (!data || data.length === 0)}
           rowKey={rowKey}
           scroll={{ x: 1000 }}
           tableLayout="fixed"
           pagination={false}
         />
 
-        {/* Невидимый маячок для триггера загрузки */}
         {hasMore && <div ref={sentinelRef} className={styles.sentinel} />}
 
-        {/* Индикатор загрузки следующих порций данных */}
         {loading && data && data.length > 0 && (
           <div className={styles.loadingMore}>Загрузка...</div>
         )}

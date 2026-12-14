@@ -1,7 +1,17 @@
-import { AdminCosmeticsPage } from "@/pages/AdminCosmeticsPage";
-import { AdminDashboardPage } from "@/pages/AdminDashboardPage";
-import { AdminTransactionsPage } from "@/pages/AdminTransactionsPage";
-import { AdminUsersPage } from "@/pages/AdminUsersPage";
+import { lazy } from "react";
+
+const AdminDashboardPage = lazy(() =>
+  import("@/pages/AdminDashboardPage").then((m) => ({ default: m.AdminDashboardPage })),
+);
+const AdminUsersPage = lazy(() =>
+  import("@/pages/AdminUsersPage").then((m) => ({ default: m.AdminUsersPage })),
+);
+const AdminTransactionsPage = lazy(() =>
+  import("@/pages/AdminTransactionsPage").then((m) => ({ default: m.AdminTransactionsPage })),
+);
+const AdminCosmeticsPage = lazy(() =>
+  import("@/pages/AdminCosmeticsPage").then((m) => ({ default: m.AdminCosmeticsPage })),
+);
 
 export const adminRoutes = {
   ADMIN_DASHBOARD_PAGE: {

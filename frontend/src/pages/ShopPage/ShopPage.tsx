@@ -15,7 +15,7 @@ import s from "./ShopPage.module.scss";
 
 const { Title } = Typography;
 
-export function ShopPage() {
+function ShopPage() {
   const { user } = useAuth();
   const { mutate: toggleWishlist } = useWishlist();
   const [selectedItem, setSelectedItem] = useState<CosmeticItem | null>(null);
@@ -119,3 +119,5 @@ export function ShopPage() {
     </div>
   );
 }
+
+export default ShopPage;
