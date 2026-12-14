@@ -15,4 +15,3 @@ export {
 } from "./lib/useAdminCosmetics";
 export { adminCosmeticApi } from "./api/adminCosmeticApi";
 export { useCosmetics } from "./lib/useCosmetics";
-export {useAdminCosmeticsInfinite} from './lib/useAdminCosmeticsInfinite'

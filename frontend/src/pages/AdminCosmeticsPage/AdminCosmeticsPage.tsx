@@ -3,11 +3,11 @@ import { Button, Select } from "antd";
 import { PlusOutlined, CloseCircleOutlined } from "@ant-design/icons";
 import type { CosmeticItem } from "@/entities/cosmetic";
 import {
+  useAdminCosmetics,
   useCosmeticTypes,
   useDeleteCosmetic,
   useRestoreCosmetic,
 } from "@/entities/cosmetic/lib/useAdminCosmetics";
-import { useAdminCosmeticsInfinite } from "@/entities/cosmetic/lib/useAdminCosmeticsInfinite";
 import { AdminPageLayout } from "@/widgets/AdminPageLayout";
 import { useAdminFilters } from "@/shared/lib/useAdminFilters";
 import { getAdminCosmeticsColumns } from "./AdminCosmeticsPageColumns";
@@ -20,6 +20,8 @@ export function AdminCosmeticsPage() {
     setSearchInput,
     searchQuery,
     handleSearchSubmit,
+    page,
+    setPage,
     filters,
     setFilter,
     resetFilters,
@@ -29,12 +31,12 @@ export function AdminCosmeticsPage() {
     status: "active" as "active" | "deleted" | "all",
   });
 
-  const { data: cosmeticsData, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
-    useAdminCosmeticsInfinite({
-      search: searchQuery,
-      type: filters.type,
-      status: filters.status,
-    });
+  const { data: cosmeticsData, isLoading } = useAdminCosmetics({
+    page,
+    search: searchQuery,
+    type: filters.type,
+    status: filters.status,
+  });
 
   const { data: types } = useCosmeticTypes();
   const { mutate: deleteItem } = useDeleteCosmetic();
@@ -42,8 +44,6 @@ export function AdminCosmeticsPage() {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<CosmeticItem | null>(null);
-
-  const items = cosmeticsData?.pages.flatMap((page) => page.data) ?? [];
 
   const columns = getAdminCosmeticsColumns({
     onEdit: (item) => {
@@ -54,9 +54,13 @@ export function AdminCosmeticsPage() {
     onRestore: restoreItem,
   });
 
+  const hasMore = cosmeticsData?.data
+    ? cosmeticsData.data.length < (cosmeticsData.total || 0)
+    : false;
+
   const handleLoadMore = () => {
-    if (hasNextPage && !isFetchingNextPage) {
-      fetchNextPage();
+    if (!isLoading && hasMore) {
+      setPage(page + 1);
     }
   };
 
@@ -133,10 +137,10 @@ export function AdminCosmeticsPage() {
           </>
         }
         columns={columns}
-        data={items}
-        loading={isLoading || isFetchingNextPage}
+        data={cosmeticsData?.data}
+        loading={isLoading}
         rowKey="id"
-        hasMore={Boolean(hasNextPage)}
+        hasMore={hasMore}
         onLoadMore={handleLoadMore}
       />
       <CosmeticModal

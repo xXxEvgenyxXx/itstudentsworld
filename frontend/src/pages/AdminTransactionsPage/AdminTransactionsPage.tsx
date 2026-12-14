@@ -2,10 +2,12 @@ import { Select } from "antd";
 import { CloseCircleOutlined } from "@ant-design/icons";
 import { DATA_CY } from "@/shared/config";
 import { useAdminFilters } from "@/shared/lib/useAdminFilters";
-import { useAdminTransactionsInfinite } from "@/entities/transaction/api/useAdminTransactionsInfinite";
-import type { Transaction } from "@/entities/transaction";
+import { useAdminTransactions } from "@/entities/transaction";
+import type { Transaction } from "@/entities/transaction"; // Убедитесь, что тип импортирован
 import { AdminPageLayout } from "@/widgets/AdminPageLayout";
 import { getAdminTransactionsColumns } from "./AdminTransactionsPageColumns";
+
+const PAGE_SIZE = 15;
 
 export function AdminTransactionsPage() {
   const {
@@ -13,26 +15,29 @@ export function AdminTransactionsPage() {
     setSearchInput,
     searchQuery,
     handleSearchSubmit,
+    page,
+    setPage,
     filters,
     setFilter,
     resetFilters,
     hasActiveFilters,
   } = useAdminFilters({ status: "", type: "" });
 
-  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
-    useAdminTransactionsInfinite({
-      search: searchQuery || undefined,
-      status: filters.status || undefined,
-      type: filters.type || undefined,
-    });
-
-  const transactions = data?.pages.flatMap((page) => page.data) ?? [];
+  const { data, isLoading } = useAdminTransactions({
+    page,
+    search: searchQuery || undefined,
+    status: filters.status || undefined,
+    type: filters.type || undefined,
+  });
 
   const columns = getAdminTransactionsColumns();
 
+  // Вычисляем, есть ли еще данные для загрузки
+  const hasMore = data?.total ? page * PAGE_SIZE < data.total : false;
+
   const handleLoadMore = () => {
-    if (hasNextPage && !isFetchingNextPage) {
-      fetchNextPage();
+    if (!isLoading && hasMore) {
+      setPage((prev) => prev + 1);
     }
   };
 
@@ -103,10 +108,10 @@ export function AdminTransactionsPage() {
         </>
       }
       columns={columns}
-      data={transactions}
-      loading={isLoading || isFetchingNextPage}
+      data={data?.data}
+      loading={isLoading}
       rowKey="id"
-      hasMore={Boolean(hasNextPage)}
+      hasMore={hasMore}
       onLoadMore={handleLoadMore}
     />
   );
