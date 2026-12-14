@@ -9,10 +9,6 @@ describe("Auth Flow & Security", () => {
     password: "password123",
   };
 
-  beforeEach(() => {
-    cy.acceptCookies();
-  });
-
   it("Успешная регистрация, редирект в профиль и логаут", () => {
     cy.visit("/register");
     cy.intercept("POST", "**/api/auth/register").as("registerRequest");
