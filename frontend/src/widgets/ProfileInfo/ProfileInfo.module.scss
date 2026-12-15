@@ -7,24 +7,37 @@
       flex-direction: row;
       align-items: center;
 
-      @media (max-width: 1023px) {
+      @media (max-width: 1024px) {
         flex-direction: column !important;
         align-items: flex-start !important;
         gap: 16px;
       }
     }
 
-    // Сбрасываем стандартный отступ AntD, который прижимает кнопку вправо
     .ant-card-extra {
-      @media (max-width: 1023px) {
+      @media (max-width: 1024px) {
         margin-left: 0 !important;
-        margin-top: 8px; // Небольшой отступ сверху при переносе
+        margin-top: 8px;
+        width: 100%;
+
+        // Переопределяем поведение Ant Design Space
+        .ant-space {
+          display: flex !important;
+          flex-direction: column !important;
+          width: 100%;
+          gap: 8px; // Отступ между кнопками в колонке
+
+          // Опционально: делаем кнопки на всю ширину для удобства нажатия на мобильных
+          .ant-btn {
+            width: 100%;
+            justify-content: center;
+          }
+        }
       }
     }
 
-    // Опционально: убираем лишний паддинг у заголовка, чтобы они были ближе
     .ant-card-head-title {
-      @media (max-width: 1023px) {
+      @media (max-width: 1024px) {
         padding-bottom: 0 !important;
       }
     }

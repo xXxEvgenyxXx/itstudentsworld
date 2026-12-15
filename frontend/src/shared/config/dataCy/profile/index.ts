@@ -14,4 +14,11 @@ export const PROFILE_DATA_CY = {
   TAB_COSMETICS: "profile-tab-cosmetics",
   WISHLIST_ITEM: "wishlist-item",
   COSMETIC_ITEM: "profile-cosmetic-item",
+  CHANGE_PASSWORD_BTN: "profile-change-password-btn",
+  PASSWORD_MODAL: "change-password-modal",
+  PASSWORD_CURRENT: "change-password-current",
+  PASSWORD_NEW: "change-password-new",
+  PASSWORD_CONFIRM: "change-password-confirm",
+  PASSWORD_SUBMIT: "change-password-submit",
+  PASSWORD_ERROR: "change-password-error",
 } as const;

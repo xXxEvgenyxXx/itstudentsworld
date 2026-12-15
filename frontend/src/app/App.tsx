@@ -95,6 +95,11 @@ function App() {
               colorTextDisabled: "var(--text-secondary)",
               colorBorder: "var(--bg-tertiary)",
             },
+            Alert: {
+              colorTextHeading: "var(--bg-main)",
+              colorText: "var(--bg-main)",
+              colorErrorText: "var(--bg-main)",
+            },
           },
         }}
       >
