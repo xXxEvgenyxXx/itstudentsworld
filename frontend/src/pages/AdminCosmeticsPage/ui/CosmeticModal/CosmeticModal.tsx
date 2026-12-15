@@ -1,17 +1,5 @@
-import { useEffect, useState } from "react";
-import {
-  Modal,
-  Form,
-  Input,
-  InputNumber,
-  Select,
-  Upload,
-  Button,
-  message,
-  Image,
-} from "antd";
-import { UploadOutlined } from "@ant-design/icons";
-import type { UploadProps } from "antd";
+import { useEffect } from "react";
+import { Modal, Form, Input, InputNumber, Select } from "antd";
 import type { CosmeticItem } from "@/entities/cosmetic";
 import {
   useCosmeticTypes,
@@ -35,13 +23,13 @@ interface Props {
 export function CosmeticModal({ isOpen, onClose, editingItem }: Props) {
   const [form] = Form.useForm();
   const { data: types } = useCosmeticTypes();
-  const [uploading, setUploading] = useState(false);
 
   const { mutate: createItem, isPending: isCreating } = useCreateCosmetic();
   const { mutate: updateItem, isPending: isUpdating } = useUpdateCosmetic();
 
   const isEditing = !!editingItem;
 
+  // Заполняем форму, если открыли на редактирование
   useEffect(() => {
     if (isOpen) {
       if (editingItem) {
@@ -100,8 +88,6 @@ export function CosmeticModal({ isOpen, onClose, editingItem }: Props) {
       }
     });
   };
-
-  const imageUrl = Form.useWatch("image_url", form);
 
   return (
     <Modal

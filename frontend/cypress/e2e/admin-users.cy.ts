@@ -8,7 +8,6 @@ describe("Admin Users Management", () => {
   let targetUserId: number;
 
   beforeEach(() => {
-    cy.acceptCookies();
     cy.loginAsOwner();
     targetUserLogin = generateLogin("target");
     targetUserEmail = generateEmail("target");
@@ -24,8 +23,6 @@ describe("Admin Users Management", () => {
         login: targetUserLogin,
         password: targetUserPassword,
         password_confirmation: targetUserPassword,
-        personal_data_consent: true,
-        privacy_policy_accepted: true,
       },
     }).then((response) => {
       targetUserId = response.body.user.id;
@@ -106,8 +103,6 @@ describe("Admin Users Management", () => {
     }).should("contain", "Забанен");
 
     cy.clearLocalStorage();
-
-    cy.acceptCookies();
 
     cy.visit("/login");
 

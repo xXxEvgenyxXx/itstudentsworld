@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Row, Col, Typography, Spin, Empty, Button, Pagination } from "antd";
+import { Row, Col, Typography, Spin, Empty, Button } from "antd";
 import { FilterOutlined } from "@ant-design/icons";
 import {
   useCosmetics,
@@ -20,7 +20,6 @@ export function ShopPage() {
   const { mutate: toggleWishlist } = useWishlist();
   const [selectedItem, setSelectedItem] = useState<CosmeticItem | null>(null);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
-  const [page, setPage] = useState(1);
 
   const [filters, setFilters] = useState<FilterValues>({
     categories: [],
@@ -28,9 +27,10 @@ export function ShopPage() {
     priceAmount: undefined,
   });
 
-  const queryParams: CosmeticsQueryParams = { page };
+  const queryParams: CosmeticsQueryParams = {};
 
   if (filters.categories.length > 0) {
+    // Бэкенд обычно ждет строку через запятую, если это multiple select
     queryParams.type = filters.categories.join(",");
   }
 
@@ -49,7 +49,6 @@ export function ShopPage() {
 
   const handleApplyFilters = (newFilters: FilterValues) => {
     setFilters(newFilters);
-    setPage(1);
   };
 
   const handleResetFilters = () => {
@@ -58,7 +57,6 @@ export function ShopPage() {
       priceOperator: undefined,
       priceAmount: undefined,
     });
-    setPage(1);
   };
 
   if (isLoading) {
@@ -91,33 +89,19 @@ export function ShopPage() {
       {data.data.length === 0 ? (
         <Empty description="По вашему запросу ничего не найдено" />
       ) : (
-        <>
-          <Row gutter={[24, 24]}>
-            {data.data.map((item) => (
-              <Col xs={24} sm={12} md={8} lg={6} key={item.id}>
-                <CosmeticCard
-                  item={item}
-                  isWishlisted={wishlistIds.includes(item.id)}
-                  isOwned={ownedIds.includes(item.id)}
-                  onBuyClick={setSelectedItem}
-                  onWishlistToggle={() => toggleWishlist(item.id)}
-                />
-              </Col>
-            ))}
-          </Row>
-
-          {data.total > data.per_page && (
-            <div className={s.paginationWrapper}>
-              <Pagination
-                current={page}
-                pageSize={data.per_page}
-                total={data.total}
-                onChange={setPage}
-                showSizeChanger={false}
+        <Row gutter={[24, 24]}>
+          {data.data.map((item) => (
+            <Col xs={24} sm={12} md={8} lg={6} key={item.id}>
+              <CosmeticCard
+                item={item}
+                isWishlisted={wishlistIds.includes(item.id)}
+                isOwned={ownedIds.includes(item.id)}
+                onBuyClick={setSelectedItem}
+                onWishlistToggle={() => toggleWishlist(item.id)}
               />
-            </div>
-          )}
-        </>
+            </Col>
+          ))}
+        </Row>
       )}
 
       <PurchaseModal
@@ -135,5 +119,3 @@ export function ShopPage() {
     </div>
   );
 }
-
-export default ShopPage;
