@@ -35,6 +35,13 @@ export const SELECTORS = {
     editEmail: cy(DATA_CY.profile.EDIT_EMAIL),
     tabInfo: cy(DATA_CY.profile.TAB_INFO),
     tabWishlist: cy(DATA_CY.profile.TAB_WISHLIST),
+    changePasswordBtn: cy(DATA_CY.profile.CHANGE_PASSWORD_BTN),
+    passwordModal: cy(DATA_CY.profile.PASSWORD_MODAL),
+    passwordCurrent: cy(DATA_CY.profile.PASSWORD_CURRENT),
+    passwordNew: cy(DATA_CY.profile.PASSWORD_NEW),
+    passwordConfirm: cy(DATA_CY.profile.PASSWORD_CONFIRM),
+    passwordSubmit: cy(DATA_CY.profile.PASSWORD_SUBMIT),
+    passwordError: cy(DATA_CY.profile.PASSWORD_ERROR),
   },
   wishlist: {
     item: cy(DATA_CY.profile.WISHLIST_ITEM),
