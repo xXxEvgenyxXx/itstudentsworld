@@ -4,9 +4,8 @@ import { useRegister } from "@/entities/user";
 import { registerSchema, type RegisterFormData } from "../../model/schemas";
 import { parseApiError } from "@/shared/api";
 import { useState } from "react";
-import { DATA_CY } from "@/shared/config";
+import { DATA_CY, registerFields} from "@/shared/config";
 import { allRoutes } from "@/app/router/routes";
-import { registerFields } from "@/shared/config";
 import s from "./RegisterForm.module.scss";
 
 const { Text } = Typography;
@@ -54,7 +53,17 @@ export function RegisterForm() {
           key={field.name}
           label={field.label}
           name={field.name}
-          rules={field.rules}
+          rules={
+            field.name === "password"
+              ? [
+                  ...field.rules,
+                  {
+                    min: 8,
+                    message: "Пароль должен быть не менее 8 символов",
+                  },
+                ]
+              : field.rules
+          }
           dependencies={field.dependencies}
           data-cy={`${field.dataCy}-wrapper`}
         >
