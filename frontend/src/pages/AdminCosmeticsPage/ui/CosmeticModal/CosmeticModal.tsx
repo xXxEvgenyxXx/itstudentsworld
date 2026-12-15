@@ -20,7 +20,6 @@ import {
 } from "@/entities/cosmetic/lib/useAdminCosmetics";
 import { DATA_CY } from "@/shared/config";
 import { api } from "@/shared/api";
-import { convertToWebP } from "@/shared/lib/convertToWebP";
 
 type CustomRequestOptions = Parameters<
   NonNullable<UploadProps["customRequest"]>
@@ -62,12 +61,8 @@ export function CosmeticModal({ isOpen, onClose, editingItem }: Props) {
 
     setUploading(true);
     try {
-      const originalKb = Math.round(file.size / 1024);
-      const webpFile = await convertToWebP(file);
-      const webpKb = Math.round(webpFile.size / 1024);
-
       const formData = new FormData();
-      formData.append("image", webpFile);
+      formData.append("image", file);
 
       const { data } = await api.post<{ url: string }>(
         "/admin/upload-image",
@@ -76,9 +71,7 @@ export function CosmeticModal({ isOpen, onClose, editingItem }: Props) {
       );
 
       form.setFieldValue("image_url", data.url);
-      message.success(
-        `Изображение загружено (WebP: ${webpKb} КБ вместо ${originalKb} КБ)`,
-      );
+      message.success("Изображение загружено");
       onSuccess?.(data, new XMLHttpRequest());
     } catch (error: unknown) {
       message.error("Ошибка при загрузке изображения");
