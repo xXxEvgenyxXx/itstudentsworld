@@ -45,6 +45,12 @@ body {
   --text-shadow: rgba(0, 0, 0, 0.8);
 }
 
+.ant-alert-title,
+.ant-alert-message,
+.ant-alert-description {
+  color: var(--bg-main) !important;
+}
+
 h1,
 h2,
 h3,
