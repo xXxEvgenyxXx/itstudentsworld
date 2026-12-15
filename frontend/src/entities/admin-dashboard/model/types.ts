@@ -28,3 +28,11 @@ export interface AdminDashboardResponse {
   stats: DashboardStats;
   recent_transactions: RecentTransaction[];
 }
+
+export interface ServerStatusResponse {
+  status: "online" | "offline";
+  online: number;
+  max_players: number | null;
+  tps: number | null;
+  last_seen: number | null;
+}

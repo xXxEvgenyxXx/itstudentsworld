@@ -1,6 +1,6 @@
 import { Card, Col, Row, Statistic, Table, Typography } from "antd";
 import { DATA_CY } from "@/shared/config";
-import { useAdminDashboard } from "@/entities/admin-dashboard";
+import { useAdminDashboard, useServerStatus } from "@/entities/admin-dashboard";
 import { getAdminDashboardRecentColumns } from "./AdminDashboardPageColumns";
 import styles from "./AdminDashboardPage.module.scss";
 
@@ -8,6 +8,7 @@ const { Title } = Typography;
 
 export function AdminDashboardPage() {
   const { data, isLoading } = useAdminDashboard();
+  const { data: server, isLoading: isServerLoading } = useServerStatus();
 
   if (isLoading) {
     return <div className={styles.loading}>Загрузка...</div>;
@@ -18,6 +19,7 @@ export function AdminDashboardPage() {
   }
 
   const columns = getAdminDashboardRecentColumns();
+  const isOnline = server?.status === "online";
 
   return (
     <div className={styles.wrapper}>
@@ -26,7 +28,7 @@ export function AdminDashboardPage() {
       </div>
 
       <Row gutter={[16, 16]}>
-        <Col xs={24} md={12} lg={8}>
+        <Col xs={24} md={12} lg={6}>
           <Card>
             <Statistic
               title={
@@ -42,7 +44,7 @@ export function AdminDashboardPage() {
           </Card>
         </Col>
 
-        <Col xs={24} md={12} lg={8}>
+        <Col xs={24} md={12} lg={6}>
           <Card>
             <Statistic
               title={<span className={styles.statTitle}>Общая выручка</span>}
@@ -58,7 +60,7 @@ export function AdminDashboardPage() {
           </Card>
         </Col>
 
-        <Col xs={24} md={12} lg={8}>
+        <Col xs={24} md={12} lg={6}>
           <Card>
             <Statistic
               title={
@@ -71,6 +73,43 @@ export function AdminDashboardPage() {
             />
             <div className={styles.statDetails}>
               Косметика в магазине: {data.stats.shop.total_cosmetics}
+            </div>
+          </Card>
+        </Col>
+
+        <Col xs={24} md={12} lg={6}>
+          <Card data-cy="dashboard-server-status">
+            <Statistic
+              title={
+                <span
+                  className={
+                    isOnline ? styles.serverOnlineTitle : styles.serverOfflineTitle
+                  }
+                >
+                  Minecraft-сервер
+                </span>
+              }
+              value={
+                isServerLoading
+                  ? "Проверка..."
+                  : isOnline
+                    ? "Онлайн"
+                    : "Офлайн"
+              }
+              className={isOnline ? styles.serverOnline : styles.serverOffline}
+            />
+            <div className={styles.statDetails}>
+              {isOnline ? (
+                <>
+                  Игроков: {server?.online ?? 0}
+                  {server?.max_players != null
+                    ? ` / ${server.max_players}`
+                    : ""}
+                  {server?.tps != null ? ` | TPS: ${server.tps.toFixed(1)}` : ""}
+                </>
+              ) : (
+                <>Сервер не отвечает на heartbeat</>
+              )}
             </div>
           </Card>
         </Col>
