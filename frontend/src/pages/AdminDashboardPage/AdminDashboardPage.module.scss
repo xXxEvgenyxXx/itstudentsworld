@@ -61,3 +61,23 @@
     max-width: 100%;
   }
 }
+
+.serverOnlineTitle {
+  color: var(--color-success);
+}
+
+.serverOfflineTitle {
+  color: var(--color-primary);
+}
+
+.serverOnline {
+  :global(.ant-statistic-content) {
+    color: var(--color-success) !important;
+  }
+}
+
+.serverOffline {
+  :global(.ant-statistic-content) {
+    color: var(--color-primary) !important;
+  }
+}

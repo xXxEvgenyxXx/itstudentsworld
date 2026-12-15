@@ -7,6 +7,12 @@ import {
   useUpdateCosmetic,
 } from "@/entities/cosmetic/lib/useAdminCosmetics";
 import { DATA_CY } from "@/shared/config";
+import { api } from "@/shared/api";
+import { convertToWebP } from "@/shared/lib/convertToWebP";
+
+type CustomRequestOptions = Parameters<
+  NonNullable<UploadProps["customRequest"]>
+>[0];
 
 interface Props {
   isOpen: boolean;
@@ -33,6 +39,42 @@ export function CosmeticModal({ isOpen, onClose, editingItem }: Props) {
       }
     }
   }, [isOpen, editingItem, form]);
+
+  const handleUpload = async (options: CustomRequestOptions) => {
+    const { file, onSuccess, onError } = options;
+
+    if (!(file instanceof File)) {
+      onError?.(new Error("Некорректный файл"));
+      return;
+    }
+
+    setUploading(true);
+    try {
+      const originalKb = Math.round(file.size / 1024);
+      const webpFile = await convertToWebP(file);
+      const webpKb = Math.round(webpFile.size / 1024);
+
+      const formData = new FormData();
+      formData.append("image", webpFile);
+
+      const { data } = await api.post<{ url: string }>(
+        "/admin/upload-image",
+        formData,
+        { headers: { "Content-Type": "multipart/form-data" } },
+      );
+
+      form.setFieldValue("image_url", data.url);
+      message.success(
+        `Изображение загружено (WebP: ${webpKb} КБ вместо ${originalKb} КБ)`,
+      );
+      onSuccess?.(data, new XMLHttpRequest());
+    } catch (error: unknown) {
+      message.error("Ошибка при загрузке изображения");
+      onError?.(error as Error);
+    } finally {
+      setUploading(false);
+    }
+  };
 
   const handleOk = () => {
     form.validateFields().then((values) => {
@@ -103,16 +145,44 @@ export function CosmeticModal({ isOpen, onClose, editingItem }: Props) {
           />
         </Form.Item>
 
-        <Form.Item
-          name="image_url"
-          label="Ссылка на картинку"
-          rules={[{ required: true, message: "Укажите путь к картинке" }]}
-        >
-          <Input
-            id="form-image"
-            data-cy={DATA_CY.admin.cosmetics.FORM_IMAGE}
-            placeholder="/images/cosmetics/example.png"
-          />
+        <Form.Item label="Изображение" required>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "12px",
+            }}
+          >
+            {imageUrl && (
+              <Image
+                src={imageUrl}
+                alt="Превью"
+                width={100}
+                style={{
+                  borderRadius: "8px",
+                  border: "1px solid var(--bg-tertiary)",
+                }}
+              />
+            )}
+
+            <Upload
+              customRequest={handleUpload}
+              showUploadList={false}
+              accept="image/*"
+            >
+              <Button icon={<UploadOutlined />} loading={uploading}>
+                {imageUrl ? "Заменить картинку" : "Загрузить картинку"}
+              </Button>
+            </Upload>
+
+            <Form.Item
+              name="image_url"
+              rules={[{ required: true, message: "Загрузите изображение" }]}
+              style={{ display: "none" }}
+            >
+              <Input />
+            </Form.Item>
+          </div>
         </Form.Item>
       </Form>
     </Modal>

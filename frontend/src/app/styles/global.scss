@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Monocraft";
-  src: url("@/shared/assets/fonts/Monocraft.otf") format("opentype");
+  src: url("/fonts/Monocraft.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -43,6 +43,12 @@ body {
 
   /* Тени и т.п. */
   --text-shadow: rgba(0, 0, 0, 0.8);
+}
+
+.ant-alert-title,
+.ant-alert-message,
+.ant-alert-description {
+  color: var(--bg-main) !important;
 }
 
 h1,

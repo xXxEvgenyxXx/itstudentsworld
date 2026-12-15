@@ -18,6 +18,18 @@ Route::prefix('auth')->group(function () {
     });
 });
 
+use App\Http\Controllers\Api\MinecraftController;
+use App\Http\Middleware\VerifyMinecraftSecret;
+
+Route::prefix('minecraft')
+    ->middleware(VerifyMinecraftSecret::class)
+    ->group(function () {
+        Route::get('/check-ban', [MinecraftController::class, 'checkBan']);
+        Route::post('/ban', [MinecraftController::class, 'ban']);
+        Route::post('/unban', [MinecraftController::class, 'unban']);
+        Route::post('/heartbeat', [MinecraftController::class, 'heartbeat']);
+    });
+
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/users/me', [UserController::class, 'me']);
 
@@ -48,6 +60,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/users/{user}/wallet/adjust', [\App\Http\Controllers\Api\AdminController::class, 'adjustBalance']);
         Route::get('/dashboard', [\App\Http\Controllers\Api\AdminController::class, 'dashboard']);
         Route::get('/transactions', [\App\Http\Controllers\Api\AdminController::class, 'transactions']);
+        Route::get('/server-status', [MinecraftController::class, 'serverStatus']);
     });
 });
 

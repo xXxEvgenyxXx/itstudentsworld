@@ -10,6 +10,8 @@ const { Title, Text } = Typography;
 export function Footer() {
   const [isCookieModalOpen, setIsCookieModalOpen] = useState(false);
 
+  const scrollToTop = () => window.scrollTo(0, 0);
+
   return (
     <footer className={s.footer}>
       <div className={s.container}>
@@ -23,24 +25,28 @@ export function Footer() {
               <Link
                 to={allRoutes.authRoutes.REGISTER_PAGE.path}
                 className={s.link}
+                onClick={scrollToTop}
               >
                 Регистрация
               </Link>
               <Link
                 to={allRoutes.publicRoutes.MAIN_PAGE.path}
                 className={s.link}
+                onClick={scrollToTop}
               >
                 Главная
               </Link>
               <Link
                 to={allRoutes.publicRoutes.ABOUT_PAGE.path}
                 className={s.link}
+                onClick={scrollToTop}
               >
                 О сервере
               </Link>
               <Link
                 to={allRoutes.publicRoutes.SHOP_PAGE.path}
                 className={s.link}
+                onClick={scrollToTop}
               >
                 Магазин
               </Link>
@@ -56,10 +62,12 @@ export function Footer() {
               <Link
                 to={allRoutes.publicRoutes.PRIVACY_PAGE.path}
                 className={s.link}
+                onClick={scrollToTop}
               >
                 Политика конфиденциальности
               </Link>
 
+              {/* Кнопке настройки cookie скролл не нужен, она просто открывает модалку */}
               <Button
                 type="link"
                 onClick={() => setIsCookieModalOpen(true)}

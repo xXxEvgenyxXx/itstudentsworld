@@ -1,4 +1,5 @@
 import { SELECTORS } from "../support/selectors";
+import { generateEmail, generateLogin } from "../support/utils";
 
 describe("User Profile Management", () => {
   beforeEach(() => {
@@ -103,5 +104,133 @@ describe("User Profile Management", () => {
           },
         );
       });
+  });
+});
+
+describe("Change Password", () => {
+  let userEmail: string;
+  let userLogin: string;
+  const oldPassword = "password123";
+  const newPassword = "newpassword123";
+
+  beforeEach(() => {
+    cy.acceptCookies();
+    userEmail = generateEmail("pwd");
+    userLogin = generateLogin("pwd");
+
+    cy.request("POST", "http://localhost:8000/api/auth/register", {
+      name: "Пароль",
+      surname: "Тест",
+      email: userEmail,
+      login: userLogin,
+      password: oldPassword,
+      password_confirmation: oldPassword,
+      personal_data_consent: true,
+      privacy_policy_accepted: true,
+    }).then((resp) => {
+      const token = resp.body.token;
+      window.localStorage.setItem("itsw_token", token);
+      window.localStorage.setItem(
+        "itsw_auth",
+        JSON.stringify({ state: { user: resp.body.user, token }, version: 0 }),
+      );
+    });
+
+    cy.visit("/profile");
+  });
+
+  it("Пользователь может сменить пароль", () => {
+    cy.intercept("PATCH", "**/api/users/*/password").as("changePassword");
+
+    cy.get(SELECTORS.profile.changePasswordBtn).click();
+    cy.get(SELECTORS.profile.passwordCurrent).type(oldPassword);
+    cy.get(SELECTORS.profile.passwordNew).type(newPassword);
+    cy.get(SELECTORS.profile.passwordConfirm).type(newPassword);
+    cy.get(SELECTORS.profile.passwordSubmit).click();
+
+    cy.wait("@changePassword").its("response.statusCode").should("eq", 200);
+    cy.contains("Пароль успешно изменён").should("be.visible");
+
+    // Модалка закрылась
+    cy.get(SELECTORS.profile.passwordNew).should("not.exist");
+  });
+
+  it("После смены пароля старый не работает, новый работает", () => {
+    cy.intercept("PATCH", "**/api/users/*/password").as("changePassword");
+
+    cy.get(SELECTORS.profile.changePasswordBtn).click();
+    cy.get(SELECTORS.profile.passwordCurrent).type(oldPassword);
+    cy.get(SELECTORS.profile.passwordNew).type(newPassword);
+    cy.get(SELECTORS.profile.passwordConfirm).type(newPassword);
+    cy.get(SELECTORS.profile.passwordSubmit).click();
+    cy.wait("@changePassword").its("response.statusCode").should("eq", 200);
+
+    // Выходим
+    cy.clearLocalStorage();
+    cy.acceptCookies();
+    cy.visit("/login");
+
+    // Старый пароль не подходит
+    cy.intercept("POST", "**/api/auth/login").as("loginRequest");
+    cy.get(SELECTORS.auth.loginEmail).type(userEmail);
+    cy.get(SELECTORS.auth.loginPassword).type(oldPassword);
+    cy.get(SELECTORS.auth.loginSubmit).click();
+    cy.wait("@loginRequest").its("response.statusCode").should("eq", 422);
+    cy.get(SELECTORS.auth.errorAlert).should("be.visible");
+
+    // Новый пароль подходит
+    cy.get(SELECTORS.auth.loginPassword).clear().type(newPassword);
+    cy.get(SELECTORS.auth.loginSubmit).click();
+    cy.wait("@loginRequest").its("response.statusCode").should("eq", 200);
+    cy.url().should("include", "/profile");
+  });
+
+  it("Ошибка при неверном текущем пароле", () => {
+    cy.intercept("PATCH", "**/api/users/*/password").as("changePassword");
+
+    cy.get(SELECTORS.profile.changePasswordBtn).click();
+    cy.get(SELECTORS.profile.passwordCurrent).type("wrongpassword");
+    cy.get(SELECTORS.profile.passwordNew).type(newPassword);
+    cy.get(SELECTORS.profile.passwordConfirm).type(newPassword);
+    cy.get(SELECTORS.profile.passwordSubmit).click();
+
+    cy.wait("@changePassword").its("response.statusCode").should("eq", 422);
+    cy.get(SELECTORS.profile.passwordError)
+      .should("be.visible")
+      .and("contain", "Текущий пароль неверен");
+  });
+
+  it("Валидация: короткий пароль блокирует отправку", () => {
+    cy.intercept("PATCH", "**/api/users/*/password").as("changePassword");
+
+    cy.get(SELECTORS.profile.changePasswordBtn).click();
+    cy.get(SELECTORS.profile.passwordCurrent).type(oldPassword);
+    cy.get(SELECTORS.profile.passwordNew).type("123");
+    cy.get(SELECTORS.profile.passwordConfirm).type("123");
+    cy.get(SELECTORS.profile.passwordSubmit).click();
+
+    cy.get("@changePassword.all").should("have.length", 0);
+    cy.contains("Пароль должен быть не менее 8 символов").should("be.visible");
+  });
+
+  it("Валидация: несовпадение паролей блокирует отправку", () => {
+    cy.intercept("PATCH", "**/api/users/*/password").as("changePassword");
+
+    cy.get(SELECTORS.profile.changePasswordBtn).click();
+    cy.get(SELECTORS.profile.passwordCurrent).type(oldPassword);
+    cy.get(SELECTORS.profile.passwordNew).type(newPassword);
+    cy.get(SELECTORS.profile.passwordConfirm).type("different123");
+    cy.get(SELECTORS.profile.passwordSubmit).click();
+
+    cy.get("@changePassword.all").should("have.length", 0);
+    cy.contains("Пароли не совпадают").should("be.visible");
+  });
+
+  it("Можно отменить смену пароля", () => {
+    cy.get(SELECTORS.profile.changePasswordBtn).click();
+    cy.get(SELECTORS.profile.passwordCurrent).type(oldPassword);
+    cy.contains("Отмена").click();
+
+    cy.get(SELECTORS.profile.passwordNew).should("not.exist");
   });
 });

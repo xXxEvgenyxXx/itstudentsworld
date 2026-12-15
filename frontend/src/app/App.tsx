@@ -12,6 +12,10 @@ function App() {
           scroll: { x: "max-content" },
         }}
         theme={{
+          cssVar: {
+            key: "itsw-theme",
+          },
+          hashed: false,
           token: {
             fontFamily: "'Monocraft', sans-serif", // Привязка основного шрифта к компонентам Ant Design
             colorText: "var(--text-main)",
@@ -77,6 +81,24 @@ function App() {
             },
             Empty: {
               colorTextDescription: "var(--text-secondary)",
+            },
+            Pagination: {
+              itemBg: "var(--bg-secondary)",
+              itemLinkBg: "var(--bg-secondary)",
+              itemActiveBg: "var(--bg-tertiary)",
+              itemActiveColor: "var(--color-hover)",
+              itemActiveColorHover: "var(--color-hover)",
+              itemInputBg: "var(--bg-secondary)",
+              itemActiveBgDisabled: "var(--bg-tertiary)",
+              itemActiveColorDisabled: "var(--text-secondary)",
+              colorText: "var(--text-main)",
+              colorTextDisabled: "var(--text-secondary)",
+              colorBorder: "var(--bg-tertiary)",
+            },
+            Alert: {
+              colorTextHeading: "var(--bg-main)",
+              colorText: "var(--bg-main)",
+              colorErrorText: "var(--bg-main)",
             },
           },
         }}

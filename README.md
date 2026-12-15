@@ -96,6 +96,9 @@ docker compose exec backend php artisan migrate
 
 # Сид данных
 docker compose exec backend php artisan db:seed
+
+# Создание хранилища для изображений (без этого не будут отображаться карточки, это обязательно)
+docker compose exec backend php artisan storage:link
 ```
 
 ### Шаг 5. Доступ к приложению:
