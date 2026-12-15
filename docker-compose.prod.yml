@@ -88,6 +88,9 @@ services:
 
 volumes:
   mysql_data_prod:
+  backend_storage_public:
+  backend_storage_framework:
+  backend_storage_logs:
 
 networks:
   itsw_network:
