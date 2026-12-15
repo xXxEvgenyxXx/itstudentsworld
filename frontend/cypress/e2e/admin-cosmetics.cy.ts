@@ -7,6 +7,7 @@ describe("Admin Cosmetics Management", () => {
 
   beforeEach(() => {
     createdItemIds = [];
+    cy.acceptCookies();
     cy.loginAsAdmin();
 
     testItemName = `Предмет E2E ${Date.now()}`;
@@ -48,6 +49,12 @@ describe("Admin Cosmetics Management", () => {
 
   it("Админ может создать новый предмет", () => {
     cy.intercept("POST", "**/api/admin/cosmetic-items").as("createCosmetic");
+
+    cy.intercept("POST", "**/api/admin/upload-image", {
+      statusCode: 200,
+      body: { url: "/images/hat.png" },
+    }).as("uploadImage");
+
     const newItemName = `Супер Шляпа ${Date.now()}`;
 
     cy.get(SELECTORS.admin.cosmetics.addBtn).click();
@@ -57,7 +64,19 @@ describe("Admin Cosmetics Management", () => {
       force: true,
     });
     cy.get(SELECTORS.admin.cosmetics.formPrice).type("250.50");
-    cy.get(SELECTORS.admin.cosmetics.formImage).type("/images/hat.png");
+
+    // 👇 Имитируем выбор файла в инпуте
+    cy.get('input[type="file"]').selectFile(
+      {
+        contents: Cypress.Buffer.from("fake image content"),
+        fileName: "hat.png",
+        mimeType: "image/png",
+      },
+      { force: true },
+    );
+
+    cy.wait("@uploadImage"); // Ждем ответ от загрузки картинки
+
     cy.get(SELECTORS.admin.cosmetics.saveBtn).click();
 
     cy.wait("@createCosmetic")
@@ -69,7 +88,6 @@ describe("Admin Cosmetics Management", () => {
       .should("eq", 201);
 
     cy.wait("@getCosmetics");
-
     cy.contains(".ant-table-tbody tr", newItemName, { timeout: 10000 }).should(
       "exist",
     );

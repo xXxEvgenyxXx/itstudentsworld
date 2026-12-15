@@ -1,13 +1,15 @@
-import { Card, Typography, Tag, Button } from "antd";
+import { Card, Typography, Tag, Button, Image } from "antd";
 import {
   ShoppingCartOutlined,
   WalletOutlined,
   HeartOutlined,
   HeartFilled,
 } from "@ant-design/icons";
+import { clsx } from "clsx";
 import { useAuth } from "@/entities/user";
 import type { CosmeticItem } from "@/entities/cosmetic";
 import { DATA_CY } from "@/shared/config";
+import s from "./CosmeticCard.module.scss";
 
 const { Text } = Typography;
 const { Meta } = Card;
@@ -32,50 +34,34 @@ export function CosmeticCard({
   return (
     <Card
       hoverable
+      className={s.card}
       cover={
-        <div
-          style={{
-            height: 200,
-            background: "var(--text-main)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <Text type="secondary">[Картинка: {item.name}]</Text>
+        <div className={s.cover}>
+          <Image
+            src={item.image_url}
+            alt={item.name}
+            loading="lazy"
+            decoding="async"
+            className={s.image}
+            data-cy={`cosmetic-image-${item.id}`}
+          />
         </div>
       }
     >
       <Meta
         title={
-          <Text
-            ellipsis={{ tooltip: item.name }}
-            style={{ width: "100%", display: "block" }}
-          >
+          <Text ellipsis={{ tooltip: item.name }} className={s.title}>
             {item.name}
           </Text>
         }
         description={
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: 8,
-              marginTop: 8,
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-              }}
-            >
-              <Tag color="blue" style={{ margin: 0 }}>
+          <div className={s.description}>
+            <div className={s.topRow}>
+              <Tag color="blue" className={s.typeTag}>
                 {item.type.name}
               </Tag>
 
-              <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+              <div className={s.actions}>
                 {isAuthenticated && !isOwned && (
                   <Button
                     data-cy={DATA_CY.shop.BUY_BTN(item.id)}
@@ -104,12 +90,7 @@ export function CosmeticCard({
 
             <Text
               strong
-              style={{
-                fontSize: 18,
-                color: isOwned
-                  ? "var(--text-secondary)"
-                  : "var(--color-success)",
-              }}
+              className={clsx(s.price, { [s.owned]: isOwned })}
             >
               {isOwned ? (
                 "Куплено"

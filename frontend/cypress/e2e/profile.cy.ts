@@ -3,6 +3,7 @@ import { generateEmail, generateLogin } from "../support/utils";
 
 describe("User Profile Management", () => {
   beforeEach(() => {
+    cy.acceptCookies();
     cy.loginAsUser();
     cy.visit("/profile");
   });
